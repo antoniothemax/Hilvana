@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilvana taller 3D</title>
+<meta name="claude:search" content="Web de un taller de impresión 3D con presupuesto instantáneo: subes un archivo STL o 3MF, lo ves en un visor 3D sobre la placa de impresión y obtienes el desglose de costes (material, tiempo de impresora, preparación, servicio e IVA). Incluye configurador de regalos con nombre, vista previa de litofanías con tu foto, catálogo de hogar y un carrito que prepara el pedido por WhatsApp o email. Diseño limpio y sereno con un fondo animado suave en tonos agua, salvia y arena, con líneas finas que recuerdan las capas de impresión.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Pacifico&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<style>
+/* Plan: fondo animado muy lento en azul agua, salvia y arena (tonos asociados a calma y confianza), tarjetas blancas translúcidas, tinta oscura y un acento verde azulado profundo. La noche es la misma idea en mar profundo. */
+:root{color-scheme:light dark;--bg:light-dark(#eaf3f2,#0d1a1d);--sf:light-dark(rgb(255 255 255/.86),rgb(24 32 38/.86));--sf2:light-dark(#f0eeea,#23232c);--ink:light-dark(#15141a,#f1f0ec);--mu:light-dark(#6b6975,#a6a3b3);--ln:light-dark(#e6e3de,#2e2e38);--ac:light-dark(#1d7279,#5cc3c4);--ac2:light-dark(#dff0ee,#12302f);--ok:light-dark(#18864f,#5ad69a);--sh:0 1px 2px rgb(20 20 30/.05),0 12px 32px -12px rgb(20 20 30/.18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+html{background:var(--bg)}body{margin:0;background:transparent;color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0 0 .45em;letter-spacing:-.02em}h2{font-size:clamp(30px,4vw,46px);font-weight:800}h3{font-size:18px;font-weight:700;letter-spacing:0}
+p{max-width:62ch;margin:0 0 1em}a{color:inherit}img{max-width:100%}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mu)}
+.btn{font:700 16px Manrope,sans-serif;min-height:48px;padding:12px 22px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,opacity .15s}
+.btn:hover{transform:translateY(-1px)}.btn.ac{background:var(--ac);color:light-dark(#fff,#0d1a1d)}.btn.gh{background:var(--sf2);color:var(--ink)}.btn.sm{min-height:40px;padding:8px 14px;font-size:14px;border-radius:12px}
+input,select,textarea{font:16px Manrope,sans-serif;min-height:46px;padding:10px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);color:var(--ink);width:100%}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}label,.lb{font-weight:700;font-size:13px;display:block;margin:16px 0 6px;color:var(--mu)}
+.note{font-size:13px;color:var(--mu)}.card{background:var(--sf);border-radius:24px;box-shadow:var(--sh)}
+.seg{display:flex;background:var(--sf2);border-radius:12px;padding:4px;gap:4px}.seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--mu);font:700 14px Manrope,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:36px;height:36px;border-radius:50%;border:2px solid var(--ln);cursor:pointer;padding:0}.sw button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(165deg,light-dark(#e3f1ef,#0c1b1e),light-dark(#eaf0f8,#0f1522) 55%,light-dark(#f5efe7,#16141a))}
+.bgfx::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 9px,light-dark(rgb(29 114 121/.045),rgb(120 210 215/.035)) 9px 10px)}
+.bgfx i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;will-change:transform}
+.bgfx i:nth-child(1){background:radial-gradient(circle,light-dark(rgb(150 214 204/.75),rgb(40 110 110/.45)),transparent 66%);top:-28vmax;left:-20vmax;animation:b1 42s ease-in-out infinite alternate}
+.bgfx i:nth-child(2){background:radial-gradient(circle,light-dark(rgb(176 200 240/.7),rgb(45 70 130/.45)),transparent 66%);top:-10vmax;right:-30vmax;animation:b2 55s ease-in-out infinite alternate}
+.bgfx i:nth-child(3){background:radial-gradient(circle,light-dark(rgb(245 214 190/.6),rgb(90 60 50/.35)),transparent 66%);bottom:-35vmax;left:15vmax;animation:b3 48s ease-in-out infinite alternate}
+@keyframes b1{to{transform:translate(22vmax,18vmax) scale(1.15)}}@keyframes b2{to{transform:translate(-20vmax,24vmax) scale(.9)}}@keyframes b3{to{transform:translate(16vmax,-20vmax) scale(1.1)}}
+</style>
+<div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px)}
+.logo{font-weight:800;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:10px;flex:none}
+.logo i{width:26px;height:26px;border-radius:8px;background:repeating-linear-gradient(0deg,#1d7279 0 3px,#7cc6c3 3px 5px);box-shadow:inset 0 0 0 1px rgb(0 0 0/.06)}
+nav .links{display:flex;gap:22px;overflow-x:auto;font-size:15px;font-weight:600;color:var(--mu);flex:1;scrollbar-width:none}nav .links a{text-decoration:none;white-space:nowrap;padding:6px 0}nav .links a:hover{color:var(--ink)}
+.cartb b{background:var(--ac);color:light-dark(#fff,#0d1a1d);border-radius:99px;padding:0 8px;font-size:13px;line-height:22px}
+</style>
+<nav><div class="wrap">
+<a class="logo" href="#presupuesto"><i></i>Hilvana</a>
+<div class="links"><a href="#presupuesto">Presupuesto 3D</a><a href="#personaliza">Regalos con nombre</a><a href="#litofania">Litofanías</a><a href="#hogar">Hogar</a><a href="#como">Cómo funciona</a></div>
+<a class="btn sm cartb" href="#pedido">Pedido <b id="cartCount">0</b></a>
+</div></nav>
+
+<style>
+.hero{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(40px,5vw,72px)}
+.hero h1{font-size:clamp(34px,4.4vw,54px);font-weight:800;max-width:18ch;margin-bottom:.3em}.htop .lead{margin:0}.htop>div:first-child{flex:1 1 520px}
+.htop{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{background:var(--sf);border:1px solid var(--ln);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
+.tool{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);overflow:clip}
+@media(max-width:900px){.tool{grid-template-columns:1fr}.view{position:relative;top:0;height:400px}}
+.view{position:sticky;top:76px;align-self:start;height:clamp(380px,72vh,680px);background:radial-gradient(120% 90% at 50% 20%,light-dark(#ffffff,#24242e),light-dark(#e9e7e2,#121217));cursor:grab}
+.view canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.vtop{position:absolute;left:16px;right:16px;top:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:2;pointer-events:none}
+.vtop>*{pointer-events:auto}
+.pill{background:color-mix(in srgb,var(--sf) 88%,transparent);backdrop-filter:blur(8px);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;box-shadow:0 1px 3px rgb(0 0 0/.08)}
+.pill.ok{color:var(--ok)}.pill.bad{color:#d8432a}
+.vbot{position:absolute;left:16px;bottom:16px;right:16px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:flex-end;z-index:2;pointer-events:none}.vbot>*{pointer-events:auto}
+.drag{position:absolute;inset:12px;border:2px dashed var(--ac);border-radius:20px;background:color-mix(in srgb,var(--ac) 10%,transparent);display:none;place-items:center;font-weight:800;font-size:20px;z-index:3}
+.view.over .drag{display:grid}
+.nogl{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:var(--mu)}
+.side{padding:clamp(18px,2.4vw,28px);border-left:1px solid var(--ln);display:flex;flex-direction:column}
+@media(max-width:900px){.side{border-left:0;border-top:1px solid var(--ln)}}
+.fname{font-weight:800;font-size:17px;overflow-wrap:anywhere}
+.src{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--sf2);color:var(--mu);margin-top:6px}
+.src.sl{background:var(--ac2);color:var(--ac)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.step{display:flex;align-items:center;background:var(--sf2);border-radius:12px;padding:4px}.step button{width:40px;height:40px;border:0;border-radius:9px;background:var(--sf);color:var(--ink);font:800 18px Manrope;cursor:pointer}.step input{border:0;background:transparent;text-align:center;min-height:40px;padding:0;font-weight:800}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
+.sum div{background:var(--sf2);border-radius:14px;padding:10px 12px}.sum b{display:block;font-size:19px;font-weight:800}.sum span{font-size:12px;color:var(--mu);font-weight:600}
+.bd{margin:18px 0 0;border-top:1px solid var(--ln)}
+.bd div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.bd div small{grid-column:1;color:var(--mu);font-size:13px}.bd div b{grid-row:1/3;grid-column:2;align-self:center;font-weight:700;font-variant-numeric:tabular-nums}
+.bd div.st{font-weight:700}.bd div.dc b{color:var(--ok)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 14px;gap:12px}.tot span{font-weight:700;color:var(--mu)}.tot b{font-size:clamp(34px,4vw,44px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+</style>
+<header class="band hero" id="presupuesto"><div class="wrap">
+<div class="htop">
+<div><h1>Sube tu modelo y ten el precio en segundos</h1>
+<p class="lead">Arrastra un archivo STL o 3MF: lo verás en 3D sobre la placa de impresión con el desglose completo de costes. Si exportas el 3MF ya laminado en Bambu Studio, usamos su tiempo y su peso exactos.</p></div>
+<div class="chips"><span>STL · 3MF</span><span>Hasta 256 mm por lado</span><span>PLA · PETG · TPU</span></div>
+</div>
+<div class="card tool">
+<div class="view" id="view">
+<div class="vtop"><button class="btn ac sm" id="pick" type="button">Cargar STL o 3MF</button><span class="pill" id="fit"></span></div>
+<div class="vbot"><span class="pill" id="vdim"></span><span class="pill" id="vtri"></span></div>
+<div class="drag">Suelta tu archivo aquí</div>
+<div class="nogl" id="nogl">El visor 3D no se ha podido cargar en este navegador. El presupuesto sigue funcionando.</div>
+<input id="sf" type="file" accept=".stl,.3mf" hidden>
+</div>
+<div class="side">
+<div class="fname" id="fname">Soporte de móvil (ejemplo)</div>
+<span class="src" id="fsrc">Estimación a partir del modelo</span>
+<p class="note" id="fmsg" style="margin:8px 0 0">Modelo de ejemplo. Arrastra el tuyo sobre el visor.</p>
+<span class="lb">Material</span><div class="seg" id="mat"></div>
+<span class="lb">Color</span><div class="sw" id="col"></div>
+<span class="lb">Relleno</span><div class="seg" id="inf"></div>
+<div class="two">
+<div><span class="lb">Unidades</span><div class="step"><button type="button" id="qm" aria-label="Menos">−</button><input id="sq" type="number" min="1" max="500" value="1" aria-label="Unidades"><button type="button" id="qp" aria-label="Más">+</button></div></div>
+<div><span class="lb">Plazo</span><div class="seg" id="urg"></div></div>
+</div>
+<div class="sum"><div><b id="sh">–</b><span>tiempo de impresión</span></div><div><b id="sg">–</b><span>filamento</span></div><div><b id="sm">–</b><span>longitud</span></div></div>
+<div class="bd" id="bd"></div>
+<div class="tot"><span>Total</span><b id="stot">–</b></div>
+<button class="btn ac" id="addS" type="button">Añadir al pedido</button>
+<p class="note" style="margin-top:12px">Precio orientativo; lo confirmamos al revisar el archivo. ¿Sin archivo? Pídelo con una foto y medidas: diseño desde 15 €.</p>
+</div>
+</div>
+</div></header>
+
+<style>
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.stage{display:grid;place-items:center;min-height:340px;padding:24px;background:radial-gradient(100% 80% at 50% 30%,var(--sf),var(--sf2))}
+.stage svg{width:100%;max-width:540px;height:auto}
+.prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.prods button{text-align:left;background:var(--sf2);border:2px solid transparent;border-radius:14px;padding:10px 14px;cursor:pointer;font:700 15px Manrope;color:var(--ink);min-height:56px}
+.prods button small{display:block;font-weight:500;color:var(--mu);font-size:13px}
+.prods button[aria-pressed=true]{border-color:var(--ac);background:var(--ac2)}
+.pp{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px;flex-wrap:wrap}.pp b{font-size:36px;font-weight:800;letter-spacing:-.03em}
+</style>
+<section class="band" id="personaliza"><div class="wrap">
+<div class="sec-h"><div><h2>Regalos con su nombre</h2><p class="lead">Escribe el texto, elige colores y míralo antes de pedirlo. Lo imprimimos en relieve, tal cual lo ves.</p></div></div>
+<div class="grid2">
+<div class="card stage"><svg id="pv" viewBox="0 0 520 320" role="img" aria-label="Vista previa del objeto personalizado"></svg></div>
+<div class="card" style="padding:clamp(18px,2.4vw,28px)">
+<span class="lb" style="margin-top:0">Objeto</span><div class="prods" id="prods"></div>
+<label for="txt">Texto (máx. 14 caracteres)</label><input id="txt" maxlength="14" value="Lucía">
+<div class="two">
+<div><label for="font">Letra</label><select id="font"><option value="Manrope">Moderna</option><option value="Pacifico">Manuscrita</option><option value="Fredoka">Redondeada</option></select></div>
+<div><label for="qty">Unidades</label><input id="qty" type="number" min="1" max="99" value="1"></div>
+</div>
+<div class="two"><div><span class="lb">Base</span><div class="sw" id="sw1"></div></div><div><span class="lb">Texto</span><div class="sw" id="sw2"></div></div></div>
+<div class="pp"><div><b id="pPrice"></b><div class="note" id="pNote"></div></div><button class="btn ac" id="addP" type="button">Añadir al pedido</button></div>
+</div>
+</div>
+</div></section>
+
+<style>
+#litofania{background:linear-gradient(160deg,#0f2a30,#122033);color:#f1f0ec}
+#litofania .lead,#litofania .note{color:#a6a3b3}
+#litofania .card{background:rgb(255 255 255/.05);box-shadow:none}
+#litofania canvas{width:100%;max-width:480px;border-radius:12px;display:block;margin:auto;box-shadow:0 0 80px rgb(255 170 80/.35)}
+#litofania select{background:#0d1f24;color:#f1f0ec;border-color:#33333f}#litofania .lb,#litofania label{color:#a6a3b3}
+#litofania .seg{background:#0d1f24}#litofania .seg button[aria-pressed=true]{background:#24414a;color:#fff}
+.drop{display:block;border:1.5px dashed #4a4a58;border-radius:16px;padding:20px;text-align:center;cursor:pointer;font-weight:700}
+</style>
+<section class="band" id="litofania"><div class="wrap grid2">
+<div class="card" style="padding:24px"><canvas id="lc" width="480" height="330" aria-label="Vista previa de la litofanía"></canvas></div>
+<div>
+<h2>Tu foto, en relieve y con luz</h2>
+<p class="lead">Una lámina impresa con distintos grosores: apagada es un relieve blanco; encendida aparece la foto con todo detalle. Con base LED cálida por USB.</p>
+<label for="lf" class="drop" id="ldrop">Sube una foto o arrástrala aquí<br><span class="note" style="font-weight:500">Se procesa en tu navegador; no se sube a ningún sitio.</span></label>
+<input id="lf" type="file" accept="image/*" hidden>
+<div class="two">
+<div><label for="lsize">Tamaño</label><select id="lsize"><option value="35">15 × 10 cm · 35 €</option><option value="45">20 × 14 cm · 45 €</option></select></div>
+<div><span class="lb">Luz</span><div class="seg" id="llight"><button type="button" data-v="on" aria-pressed="true">Encendida</button><button type="button" data-v="off" aria-pressed="false">Apagada</button></div></div>
+</div>
+<p class="note" id="lnote" style="margin-top:12px">Vista previa con un paisaje de ejemplo.</p>
+<p class="note">Usa una foto tuya o con permiso. Te enviamos la foto al imprimirla para que la apruebes.</p>
+<button class="btn ac" id="addL" type="button">Añadir al pedido</button>
+</div>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.cards .card{padding:12px;display:flex;flex-direction:column;gap:4px}
+.cards svg{width:100%;height:170px;background:var(--sf2);border-radius:16px;margin-bottom:8px}
+.cards .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding:4px 4px 2px}
+.cards h3,.cards .note{padding-inline:4px;margin:0}.cards b{font-size:22px;font-weight:800}
+</style>
+<section class="band" id="hogar" style="padding-top:0"><div class="wrap">
+<div class="sec-h" style="margin-top:clamp(48px,7vw,104px)"><div><h2>Para casa</h2><p class="lead">Diseño propio para entrada, salón, escritorio y plantas. Cualquier pieza admite nombre o iniciales.</p></div></div>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.steps .card{padding:22px}.steps i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--ac2);color:var(--ac);font-style:normal;font-weight:800;margin-bottom:14px}
+</style>
+<section class="band" id="como" style="padding-top:0"><div class="wrap">
+<h2>Del archivo a tus manos en una semana</h2>
+<div class="steps">
+<div class="card"><i>1</i><h3>Configura o sube tu archivo</h3><p class="note">Ves el diseño y el precio al momento, sin registrarte.</p></div>
+<div class="card"><i>2</i><h3>Envía el pedido</h3><p class="note">Se prepara un mensaje de WhatsApp o email con todo. Respondemos el mismo día.</p></div>
+<div class="card"><i>3</i><h3>Aprueba la muestra</h3><p class="note">Foto o vista previa antes de imprimir. Al aprobarla te enviamos un enlace de pago seguro (tarjeta) o pagas por transferencia.</p></div>
+<div class="card"><i>4</i><h3>Recoge o recibe</h3><p class="note">Lo tienes en una semana: en mano en nuestra zona o por mensajería con seguimiento a toda la península.</p></div>
+</div>
+</div></section>
+
+<style>
+#pedido .card{padding:clamp(18px,2.4vw,28px)}
+.cart{list-style:none;padding:0;margin:0 0 12px}
+.cart li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln);align-items:center}
+.cart li>span:last-child{display:flex;gap:10px;align-items:center;flex:none}
+.ctot{display:flex;justify-content:space-between;align-items:baseline}.ctot b{font-size:30px;font-weight:800}
+textarea{min-height:96px}
+#msg{white-space:pre-wrap;background:var(--sf2);border-radius:14px;padding:14px;font-size:14px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+</style>
+<section class="band" id="pedido" style="padding-top:0"><div class="wrap grid2">
+<div class="card">
+<h2 style="font-size:32px">Tu pedido</h2>
+<ul class="cart" id="cart"></ul>
+<div class="ctot"><span class="note">Total orientativo</span><b id="tot">0 €</b></div>
+<div id="shipline" class="ctot" hidden style="margin-top:6px"><span class="note">Envío</span><span id="shipv" style="font-weight:700"></span></div>
+<p class="note" id="shipnote"></p>
+</div>
+<form class="card" id="of">
+<label for="on" style="margin-top:0">Nombre</label><input id="on" autocomplete="name" required>
+<div class="two">
+<div><label for="oz">Ciudad</label><input id="oz" autocomplete="address-level2"></div>
+<div><label for="od">Entrega</label><select id="od"><option>Entrega en mano</option><option>Envío a domicilio</option></select></div>
+</div>
+<div id="addr" hidden>
+<label for="oa">Dirección completa</label><input id="oa" autocomplete="street-address">
+<div class="two"><div><label for="ocp">Código postal</label><input id="ocp" autocomplete="postal-code" inputmode="numeric"></div><div><label for="ot">Teléfono (para el repartidor)</label><input id="ot" autocomplete="tel" inputmode="tel"></div></div>
+</div>
+<label for="ox">Detalles (medidas, fecha, ideas)</label><textarea id="ox"></textarea>
+<div class="acts"><button class="btn ac" type="submit">Preparar mensaje</button></div>
+<div id="out" hidden>
+<p style="margin:18px 0 8px"><b>Mensaje listo.</b> Envíalo por WhatsApp o email; respondemos el mismo día.</p>
+<div id="msg"></div>
+<div class="acts"><a class="btn" id="wa" href="#">Abrir WhatsApp</a><a class="btn gh" id="em" href="#">Abrir email</a><button type="button" class="btn gh" id="cp">Copiar</button></div>
+<p class="note" style="margin-top:10px">WhatsApp 600 000 000 · hola@hilvana.es (datos de ejemplo: cámbialos por los tuyos).</p>
+</div>
+</form>
+</div></section>
+
+<style>
+.faq details{border-bottom:1px solid var(--ln);padding:16px 0}.faq summary{font-weight:700;cursor:pointer;font-size:17px}
+.faq details p{margin:10px 0 0;color:var(--mu)}
+</style>
+<section class="band faq" style="padding-top:0"><div class="wrap" style="max-width:860px">
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cómo se calcula el precio?</summary><p>Material a 24 €/kg, tiempo de impresora, preparación del archivo y un margen por impresiones fallidas; sobre ese coste se suma un 20 % de servicio del taller y el IVA. Lo ves todo desglosado en el presupuesto.</p></details>
+<details><summary>¿Qué archivo os mando?</summary><p>STL o 3MF. Si usas Bambu Studio, exporta el proyecto laminado (3MF con la placa laminada) y usaremos su tiempo y su peso exactos.</p></details>
+<details><summary>¿Cuánto tarda?</summary><p>Una semana desde que apruebas la vista previa, con entrega en mano o envío incluido en ese plazo. Si lo necesitas antes, elige el plazo urgente (2–3 días, +30 %).</p></details>
+<details><summary>¿Cómo pago?</summary><p>No se paga nada al hacer el pedido. Cuando apruebas la vista previa te enviamos un enlace de pago seguro con tarjeta, o los datos para transferencia. Imprimimos en cuanto recibimos el pago.</p></details>
+<details><summary>¿Cómo se envía?</summary><p>En nuestra zona, entrega en mano sin coste. A domicilio enviamos pedidos desde 15 € por mensajería con seguimiento a la península: 5,90 €, y gratis desde 35 €. Para pedidos más pequeños fuera de nuestra zona, pídelo por Wallapop con envío desde 2,39 €. Baleares y Canarias, consúltanos.</p></details>
+<details><summary>¿Qué material usáis y cómo se cuida?</summary><p>PLA para decoración y regalos, PETG para exterior o piezas que sufren, TPU para piezas flexibles. Evita el sol directo y las fuentes de calor; no apto para lavavajillas ni para contacto con alimentos.</p></details>
+<details><summary>¿Son juguetes?</summary><p>No. Son artículos decorativos con piezas pequeñas: mantener fuera del alcance de menores de 3 años.</p></details>
+<details><summary>¿Puedo devolver un producto personalizado?</summary><p>Los productos hechos según tus indicaciones no admiten desistimiento, pero si llega con un defecto lo reponemos sin coste. Por eso te enseñamos la vista previa antes de imprimir.</p></details>
+<details><summary>¿Imprimís cualquier archivo?</summary><p>Archivos que tengas derecho a usar. No imprimimos logotipos, personajes ni marcas sin licencia, ni piezas que sirvan como armas.</p></details>
+</div></section>
+
+<style>
+footer{background:var(--ink);color:var(--bg)}footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{margin-right:16px}footer .note{color:inherit;opacity:.7}
+</style>
+<footer class="band" style="padding-block:48px"><div class="wrap">
+<div><b style="font-size:20px">Hilvana · taller de impresión 3D</b><br>Regalos personalizados y piezas a medida.<br>WhatsApp 600 000 000 · hola@hilvana.es</div>
+<div><a href="#aviso">Aviso legal</a><a href="#aviso">Privacidad</a><a href="#aviso">Envíos y devoluciones</a>
+<p id="aviso" class="note" style="margin-top:10px">Titular, NIF y domicilio del vendedor: completar antes de publicar. Nombre, teléfono y email de esta página son de ejemplo.</p></div>
+</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js"></script>
+<script>
+{
+/* ===== Tarifas del taller: cámbialas aquí ===== */
+const T={kg:24,hora:2,prep:2,fallos:.10,servicio:.20,iva:.21,urgente:.30,dto10:.15,minimo:6};
+
+const $=s=>document.querySelector(s);
+const eur=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const eur0=n=>n.toLocaleString('es-ES',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const seg=(el,opts,val,fn)=>{el.innerHTML=opts.map(o=>`<button type="button" data-v="${o[0]}" aria-pressed="${o[0]===val}">${o[1]}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)}};
+let cart=[];try{cart=JSON.parse(localStorage.getItem('cv-cart')||'[]')}catch(e){cart=[]}
+const save=()=>{try{localStorage.setItem('cv-cart',JSON.stringify(cart))}catch(e){}};
+
+/* ===== Geometría ===== */
+function analyse(pos){let vol=0,area=0;const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
+ for(let i=0;i<pos.length;i+=9){const a=pos[i],b=pos[i+1],c=pos[i+2],d=pos[i+3],e=pos[i+4],f=pos[i+5],g=pos[i+6],h=pos[i+7],k=pos[i+8];
+  vol+=(a*(e*k-f*h)-b*(d*k-f*g)+c*(d*h-e*g))/6;
+  const ux=d-a,uy=e-b,uz=f-c,vx=g-a,vy=h-b,vz=k-c;area+=Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx)/2}
+ for(let i=0;i<pos.length;i++){const ax=i%3;if(pos[i]<mn[ax])mn[ax]=pos[i];if(pos[i]>mx[ax])mx[ax]=pos[i]}
+ return{vol:Math.abs(vol)/1000,area:area/100,dim:mx.map((v,i)=>v-mn[i]),tris:pos.length/9}}
+function parseSTL(buf){const dv=new DataView(buf),n=buf.byteLength>=84?dv.getUint32(80,true):0;
+ if(84+n*50===buf.byteLength){const p=new Float32Array(n*9);for(let i=0;i<n;i++){const o=84+i*50+12;for(let j=0;j<9;j++)p[i*9+j]=dv.getFloat32(o+j*4,true)}return{pos:p}}
+ const txt=new TextDecoder().decode(buf),re=/vertex\s+([-+\deE.]+)\s+([-+\deE.]+)\s+([-+\deE.]+)/g,a=[];let m;
+ while((m=re.exec(txt)))a.push(+m[1],+m[2],+m[3]);
+ if(a.length<9)throw new Error('vacío');return{pos:new Float32Array(a.length-a.length%9).map((_,i)=>a[i])}}
+function parse3MF(buf){
+ if(!window.fflate)throw new Error('lib');
+ const z=fflate.unzipSync(new Uint8Array(buf)),dec=new TextDecoder(),dp=new DOMParser(),files={};
+ for(const k in z)if(/\.model$/i.test(k))files['/'+k.replace(/^\//,'')]=dp.parseFromString(dec.decode(z[k]),'application/xml');
+ let sl=null;const si=Object.keys(z).find(k=>/slice_info\.config$/i.test(k));
+ if(si){const d=dp.parseFromString(dec.decode(z[si]),'application/xml');let h=0,g=0;
+  d.querySelectorAll('plate').forEach(p=>{p.querySelectorAll(':scope > metadata').forEach(m=>{const k=m.getAttribute('key'),v=+m.getAttribute('value');if(k==='prediction')h+=v/3600;if(k==='weight')g+=v})});
+  if(h>0&&g>0)sl={h,g}}
+ const keys=Object.keys(files);if(!keys.length)throw new Error('sin modelo');
+ const main=keys.find(k=>/3D\/3dmodel\.model$/i.test(k))||keys[0],objs={};
+ for(const p in files)files[p].querySelectorAll('object').forEach(o=>objs[p+'#'+o.getAttribute('id')]=o);
+ const I=[1,0,0,0,1,0,0,0,1,0,0,0],pT=s=>{const a=(s||'').trim().split(/\s+/).map(Number);return a.length===12&&a.every(isFinite)?a:I};
+ const mul=(A,B)=>{const C=[];for(let i=0;i<4;i++)for(let j=0;j<3;j++){let s=0;for(let k=0;k<3;k++)s+=A[i*3+k]*B[k*3+j];C.push(i===3?s+B[9+j]:s)}return C};
+ const out=[];
+ const emit=(path,id,M,dep)=>{const o=objs[path+'#'+id];if(!o||dep>8)return;
+  const mesh=o.querySelector(':scope > mesh');
+  if(mesh){const vs=[];mesh.querySelectorAll('vertex').forEach(v=>vs.push(+v.getAttribute('x'),+v.getAttribute('y'),+v.getAttribute('z')));
+   mesh.querySelectorAll('triangle').forEach(t=>{for(const a of ['v1','v2','v3']){const i=+t.getAttribute(a)*3,x=vs[i],y=vs[i+1],zz=vs[i+2];
+    out.push(x*M[0]+y*M[3]+zz*M[6]+M[9],x*M[1]+y*M[4]+zz*M[7]+M[10],x*M[2]+y*M[5]+zz*M[8]+M[11])}})}
+  o.querySelectorAll(':scope > components > component').forEach(c=>{let p=c.getAttribute('p:path')||path;if(!p.startsWith('/'))p='/'+p;emit(p,c.getAttribute('objectid'),mul(pT(c.getAttribute('transform')),M),dep+1)})};
+ files[main].querySelectorAll('build > item').forEach(it=>emit(main,it.getAttribute('objectid'),pT(it.getAttribute('transform')),0));
+ if(out.length<9)throw new Error('sin triángulos');
+ return{pos:new Float32Array(out),sl}}
+
+/* ===== Visor 3D ===== */
+const view=$('#view');let V=null;
+function initViewer(){
+ if(!window.THREE){$('#nogl').style.display='grid';return}
+ try{
+ const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));view.prepend(r.domElement);
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,1,5000);
+ sc.add(new THREE.HemisphereLight(0xffffff,0x8a8590,.9));const dl=new THREE.DirectionalLight(0xffffff,.85);dl.position.set(200,400,250);sc.add(dl);
+ const dl2=new THREE.DirectionalLight(0xffd9cc,.35);dl2.position.set(-300,150,-200);sc.add(dl2);
+ const plate=new THREE.Mesh(new THREE.BoxGeometry(256,3,256),new THREE.MeshStandardMaterial({color:0x2b2b33,roughness:.85}));plate.position.y=-1.6;sc.add(plate);
+ const grid=new THREE.GridHelper(256,16,0x55555f,0x3a3a44);grid.position.y=.05;sc.add(grid);
+ const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.autoRotate=!matchMedia('(prefers-reduced-motion: reduce)').matches;ctl.autoRotateSpeed=1.2;
+ ctl.addEventListener('start',()=>ctl.autoRotate=false);
+ const mat=new THREE.MeshStandardMaterial({color:0xff5a3c,roughness:.5,metalness:.05,side:THREE.DoubleSide});
+ let mesh=null;
+ const size=()=>{const w=view.clientWidth,h=view.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+ const ro=new ResizeObserver(size);ro.observe(view);size();
+ (function loop(){requestAnimationFrame(loop);ctl.update();r.render(sc,cam)})();
+ V={set(pos){if(mesh){sc.remove(mesh);mesh.geometry.dispose()}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+   g.rotateX(-Math.PI/2);g.computeBoundingBox();const b=g.boundingBox,c=new THREE.Vector3();b.getCenter(c);g.translate(-c.x,-b.min.y,-c.z);g.computeVertexNormals();
+   mesh=new THREE.Mesh(g,mat);sc.add(mesh);g.computeBoundingSphere();
+   const R=Math.max(g.boundingSphere.radius,40),D=R/Math.sin(THREE.MathUtils.degToRad(17.5))*1.25/Math.min(1,cam.aspect),dir=new THREE.Vector3(1,.75,1.25).normalize();cam.position.copy(dir.multiplyScalar(D));ctl.target.set(0,(b.max.y-b.min.y)/2,0);ctl.update()},
+  color(h){mat.color.set(h)}};
+ }catch(e){$('#nogl').style.display='grid'}
+}
+
+/* ===== Presupuesto ===== */
+const MATS={PLA:{d:1.24,n:'PLA',f:1},PETG:{d:1.27,n:'PETG',f:1},TPU:{d:1.21,n:'TPU',f:.45}};
+const COLS=[['Coral','#ff5a3c'],['Blanco','#f2efe9'],['Negro','#24232a'],['Gris','#8d8c94'],['Azul','#2f5bff'],['Verde','#2f9e6a'],['Amarillo','#f5c542'],['Rosa','#ff9ec4']];
+let Q={mat:'PLA',inf:.25,urg:false,col:0,part:null};
+seg($('#mat'),[['PLA','PLA'],['PETG','PETG'],['TPU','TPU']],'PLA',v=>{Q.mat=v;quote()});
+seg($('#inf'),[['0.15','15 %'],['0.25','25 %'],['0.5','50 %'],['1','100 %']],'0.25',v=>{Q.inf=+v;quote()});
+seg($('#urg'),[['n','1 semana'],['u','2–3 días']],'n',v=>{Q.urg=v==='u';quote()});
+$('#col').innerHTML=COLS.map((c,i)=>`<button type="button" title="${c[0]}" aria-label="${c[0]}" aria-pressed="${i===0}" data-i="${i}" style="background:${c[1]}"></button>`).join('');
+$('#col').onclick=e=>{const b=e.target.closest('button');if(!b)return;Q.col=+b.dataset.i;$('#col').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));V&&V.color(COLS[Q.col][1])};
+const qty=()=>Math.min(500,Math.max(1,Math.round(+$('#sq').value||1)));
+$('#qm').onclick=()=>{$('#sq').value=qty()-1||1;quote()};$('#qp').onclick=()=>{$('#sq').value=qty()+1;quote()};$('#sq').oninput=quote;
+const fmtH=h=>{const m=Math.round(h*60);return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min'};
+function quote(){
+ const p=Q.part;if(!p)return;const M=MATS[Q.mat],q=qty();
+ let g,h,slicer=false;
+ if(p.sl&&Q.mat==='PLA'&&Q.inf===.25){g=p.sl.g;h=p.sl.h;slicer=true}
+ else{const shell=Math.min(p.vol,p.area*.12),core=Math.max(0,p.vol-shell);g=(shell+core*Q.inf)*M.d*1.08;h=.15+g/(20*M.f)}
+ const len=g/M.d/(Math.PI*.0875*.0875)/100;
+ const cMat=g/1000*T.kg*q,cMaq=h*T.hora*q,cFal=(cMat+cMaq)*T.fallos,coste=cMat+cMaq+T.prep+cFal;
+ const urg=Q.urg?coste*T.urgente:0,dto=q>=10?-(coste+urg)*T.dto10:0,base=coste+urg+dto;
+ const serv=base*T.servicio,sinIva=Math.max(T.minimo/(1+T.iva),base+serv),iva=sinIva*T.iva,tot=sinIva+iva,ajuste=sinIva-(base+serv);
+ const L=[['Material',`${Math.round(g*q)} g × ${T.kg} €/kg (${M.n})`,cMat],['Tiempo de impresora',`${fmtH(h*q)} × ${T.hora} €/h (energía y desgaste)`,cMaq],['Preparación y laminado','por pedido',T.prep],['Margen de fallos',`${T.fallos*100} % de material y tiempo`,cFal]];
+ if(urg)L.push(['Urgente 2–3 días',`+${T.urgente*100} %`,urg]);
+ if(dto)L.push(['Descuento por volumen',`−${T.dto10*100} % desde 10 unidades`,dto,'dc']);
+ L.push(['Coste de impresión','',base,'st'],['Servicio del taller',`${T.servicio*100} % sobre el coste`,serv]);
+ if(ajuste>.005)L.push(['Ajuste a pedido mínimo',`mínimo ${eur0(T.minimo)}`,ajuste]);
+ L.push(['IVA',`${Math.round(T.iva*100)} %`,iva]);
+ $('#bd').innerHTML=L.map(l=>`<div class="${l[3]||''}"><span>${l[0]}</span>${l[1]?`<small>${l[1]}</small>`:''}<b>${eur(l[2])}</b></div>`).join('');
+ $('#stot').textContent=eur(tot);$('#sh').textContent=fmtH(h*q);$('#sg').textContent=Math.round(g*q)+' g';$('#sm').textContent=(len*q).toFixed(1).replace('.',',')+' m';
+ const src=$('#fsrc');src.textContent=slicer?'Tiempo y peso del laminador (Bambu Studio)':'Estimación a partir del modelo';src.classList.toggle('sl',slicer);
+ Q.tot=Math.round(tot*100)/100;
+}
+function setPart(name,pos,sl,msg){
+ const a=analyse(pos);Q.part={...a,sl,name};
+ $('#fname').textContent=name;$('#fmsg').textContent=msg;
+ $('#vdim').textContent=a.dim.map(v=>Math.round(v)).join(' × ')+' mm';$('#vtri').textContent=a.tris.toLocaleString('es-ES')+' triángulos';
+ const fits=a.dim.every(v=>v<=256),f=$('#fit');f.textContent=fits?'Cabe en la placa':'Más grande que la placa: se imprime en partes';f.className='pill '+(fits?'ok':'bad');
+ V&&V.set(pos);quote()}
+function loadFile(f){if(!f)return;const ext=f.name.split('.').pop().toLowerCase();$('#fmsg').textContent='Leyendo '+f.name+'…';
+ f.arrayBuffer().then(b=>{try{
+  if(ext==='3mf'){const r=parse3MF(b);setPart(f.name,r.pos,r.sl,r.sl?'Proyecto laminado: usamos tiempo y peso de Bambu Studio con PLA al 25 %. Cambia material o relleno para recalcular.':'3MF sin laminar: estimamos tiempo y peso. Exporta la placa laminada para el dato exacto.')}
+  else if(ext==='stl'){setPart(f.name,parseSTL(b).pos,null,'Archivo STL: estimamos tiempo y peso a partir del volumen.')}
+  else $('#fmsg').textContent='Formato no admitido. Usa STL o 3MF.';
+ }catch(e){$('#fmsg').textContent=e.message==='lib'?'No se ha podido cargar el lector de 3MF. Prueba con STL o envíanos el archivo.':'No hemos podido leer el archivo. Envíanoslo con el pedido y lo revisamos.'}})}
+$('#pick').onclick=()=>$('#sf').click();$('#sf').onchange=e=>loadFile(e.target.files[0]);
+view.addEventListener('dragover',e=>{e.preventDefault();view.classList.add('over')});
+view.addEventListener('dragleave',e=>{if(!view.contains(e.relatedTarget))view.classList.remove('over')});
+view.addEventListener('drop',e=>{e.preventDefault();view.classList.remove('over');loadFile(e.dataTransfer.files[0])});
+$('#addS').onclick=()=>add(`Pieza 3D: ${Q.part.name}, ${Q.mat} ${COLS[Q.col][0].toLowerCase()}, relleno ${Math.round(Q.inf*100)} %, ${qty()} ud., ${Q.urg?'urgente':'plazo normal'}`,Q.tot);
+
+function sample(){
+ if(window.THREE){const P=[[0,0],[80,0],[80,6],[28,6],[62,70],[56,73],[20,8],[8,8],[8,16],[0,16]];
+  const s=new THREE.Shape();P.forEach((p,i)=>i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]));
+  let g=new THREE.ExtrudeGeometry(s,{depth:70,bevelEnabled:false});if(g.index)g=g.toNonIndexed();
+  const a=g.attributes.position.array,o=new Float32Array(a.length);for(let i=0;i<a.length;i+=3){o[i]=a[i];o[i+1]=a[i+2];o[i+2]=a[i+1]}return o}
+ const b=[[0,0,0],[60,0,0],[60,40,0],[0,40,0],[0,0,30],[60,0,30],[60,40,30],[0,40,30]],F=[[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]];
+ return new Float32Array(F.flatMap(f=>f.flatMap(i=>b[i])))}
+
+/* ===== Regalos con nombre ===== */
+const P=[{id:'llavero',n:'Llavero',p:5,d:'3 por 12 €'},{id:'adorno',n:'Adorno de Navidad',p:7,d:'4 por 24 €'},{id:'cartel',n:'Cartel de puerta',p:20,d:'25 cm de ancho'},{id:'portallaves',n:'Portallaves',p:24,d:'4 ganchos'}];
+const C=[['Coral','#ff5a3c'],['Azul','#2f5bff'],['Blanco','#f4f1ec'],['Negro','#1c1a26'],['Amarillo','#f5c542'],['Verde','#2f9e6a'],['Rosa','#ff9ec4'],['Dorado','#c9a24a']];
+let st={p:'llavero',c1:1,c2:2};
+$('#prods').innerHTML=P.map(x=>`<button type="button" data-p="${x.id}">${x.n} · ${x.p} €<small>${x.d}</small></button>`).join('');
+const sw=(id,k)=>{$(id).innerHTML=C.map((c,i)=>`<button type="button" aria-label="${c[0]}" title="${c[0]}" data-i="${i}" style="background:${c[1]}"></button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;st[k]=+b.dataset.i;draw()}};
+sw('#sw1','c1');sw('#sw2','c2');
+$('#prods').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.p=b.dataset.p;draw()};
+const priceP=(p,q)=>p.id==='llavero'?Math.floor(q/3)*12+(q%3)*5:p.id==='adorno'?Math.floor(q/4)*24+(q%4)*7:p.p*q;
+function draw(){
+ const p=P.find(x=>x.id===st.p),t=esc($('#txt').value.trim()||'Tu nombre'),f=$('#font').value,b=C[st.c1][1],c=C[st.c2][1],q=Math.max(1,+$('#qty').value||1);
+ document.querySelectorAll('#prods button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===st.p));
+ document.querySelectorAll('#sw1 button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===st.c1));
+ document.querySelectorAll('#sw2 button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===st.c2));
+ const fs=Math.max(26,Math.min(64,560/(t.length+2)));
+ const Tx=(x,y,s)=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-family="${f},sans-serif" font-weight="800" font-size="${s}" fill="${c}" stroke="#000" stroke-opacity=".1" stroke-width="1">${t}</text>`;
+ const sh='<ellipse cx="260" cy="292" rx="190" ry="12" fill="#000" opacity=".1"/>';let s='';
+ if(p.id==='llavero')s=sh+`<circle cx="98" cy="120" r="30" fill="none" stroke="#a7a4b0" stroke-width="7"/><rect x="60" y="120" width="400" height="110" rx="55" fill="${b}"/><rect x="60" y="120" width="400" height="18" rx="9" fill="#fff" opacity=".22"/><circle cx="112" cy="175" r="15" fill="var(--sf2)"/>`+Tx(290,178,fs);
+ else if(p.id==='adorno')s=sh+`<line x1="260" y1="10" x2="260" y2="60" stroke="#c9a24a" stroke-width="4"/><circle cx="260" cy="170" r="112" fill="${b}"/><circle cx="225" cy="130" r="40" fill="#fff" opacity=".2"/><rect x="238" y="48" width="44" height="22" rx="5" fill="#c9a24a"/>`+Tx(260,176,Math.min(fs,48));
+ else if(p.id==='cartel')s=sh+`<path d="M40 200 Q40 90 150 90 Q190 40 250 70 Q320 30 370 90 Q480 90 480 200 Q480 250 420 250 L100 250 Q40 250 40 200Z" fill="${b}"/><g fill="${c}" opacity=".85"><path d="M90 120l6 14 15 2-11 10 3 15-13-7-13 7 3-15-11-10 15-2z"/><path d="M430 130l5 11 12 2-9 8 2 12-10-6-11 6 2-12-9-8 12-2z"/></g>`+Tx(260,180,fs);
+ else s=sh+`<rect x="50" y="70" width="420" height="120" rx="16" fill="${b}"/><rect x="50" y="70" width="420" height="16" rx="8" fill="#fff" opacity=".22"/>`+Tx(260,135,Math.min(fs,52))+[110,210,310,410].map(x=>`<path d="M${x} 190v40q0 22 22 22" stroke="${b}" stroke-width="16" fill="none" stroke-linecap="round"/>`).join('');
+ $('#pv').innerHTML=s;$('#pPrice').textContent=eur0(priceP(p,q));
+ $('#pNote').textContent=`${q} × ${p.n.toLowerCase()} · base ${C[st.c1][0].toLowerCase()}, texto ${C[st.c2][0].toLowerCase()}`;
+ try{localStorage.setItem('cv-p',JSON.stringify({...st,t:$('#txt').value,f,q}))}catch(e){}
+}
+try{const o=JSON.parse(localStorage.getItem('cv-p')||'null');if(o){st={p:o.p,c1:o.c1,c2:o.c2};$('#txt').value=o.t;$('#font').value=o.f;$('#qty').value=o.q}}catch(e){}
+['#txt','#font','#qty'].forEach(i=>$(i).addEventListener('input',draw));
+$('#addP').onclick=()=>{const p=P.find(x=>x.id===st.p),q=Math.max(1,+$('#qty').value||1);add(`${q} × ${p.n} «${$('#txt').value.trim()||'sin texto'}» (${$('#font').selectedOptions[0].text}, base ${C[st.c1][0]}, texto ${C[st.c2][0]})`,priceP(p,q))};
+
+/* ===== Litofanía ===== */
+const lc=$('#lc'),lx=lc.getContext('2d');let src=null,light='on';
+function samplePic(){const c=document.createElement('canvas');c.width=480;c.height=330;const g=c.getContext('2d');
+ const gr=g.createLinearGradient(0,0,0,330);gr.addColorStop(0,'#dedede');gr.addColorStop(1,'#777');g.fillStyle=gr;g.fillRect(0,0,480,330);
+ g.fillStyle='#fff';g.beginPath();g.arc(345,95,42,0,7);g.fill();
+ g.fillStyle='#555';g.beginPath();g.moveTo(0,255);g.lineTo(125,145);g.lineTo(210,215);g.lineTo(315,120);g.lineTo(480,245);g.lineTo(480,330);g.lineTo(0,330);g.fill();
+ g.fillStyle='#262626';g.beginPath();g.moveTo(0,298);g.quadraticCurveTo(240,236,480,288);g.lineTo(480,330);g.lineTo(0,330);g.fill();
+ g.fillStyle='#111';[[60,276],[96,270],[405,270]].forEach(([x,y])=>{g.beginPath();g.moveTo(x,y);g.lineTo(x-14,y+30);g.lineTo(x+14,y+30);g.fill()});return c}
+function lith(){const w=lc.width,h=lc.height,s=src||samplePic(),r=Math.max(w/s.width,h/s.height);
+ lx.drawImage(s,(w-s.width*r)/2,(h-s.height*r)/2,s.width*r,s.height*r);
+ const d=lx.getImageData(0,0,w,h),a=d.data,on=light==='on',L=new Float32Array(w*h);
+ for(let i=0;i<w*h;i++)L[i]=(a[i*4]*.3+a[i*4+1]*.59+a[i*4+2]*.11)/255;
+ for(let i=0;i<w*h;i++){const v=L[i],k=i*4;
+  if(on){a[k]=40+215*v;a[k+1]=22+190*v;a[k+2]=10+130*v*v}
+  else{const e=236+(((L[i+1]??v)-v)+((L[i+w]??v)-v))*-160-(1-v)*6;a[k]=a[k+1]=e;a[k+2]=e-6}a[k+3]=255}
+ lx.putImageData(d,0,0);lx.strokeStyle=on?'#ffd9a0':'#d8d2c8';lx.lineWidth=10;lx.strokeRect(5,5,w-10,h-10)}
+const loadImg=f=>{if(!f||!f.type.startsWith('image/'))return;const im=new Image();im.onload=()=>{src=im;$('#lnote').textContent='Vista previa con tu foto: '+f.name;lith()};im.src=URL.createObjectURL(f)};
+$('#lf').onchange=e=>loadImg(e.target.files[0]);
+$('#ldrop').addEventListener('dragover',e=>e.preventDefault());$('#ldrop').addEventListener('drop',e=>{e.preventDefault();loadImg(e.dataTransfer.files[0])});
+$('#llight').onclick=e=>{const b=e.target.closest('button');if(!b)return;light=b.dataset.v;$('#llight').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));lith()};
+$('#addL').onclick=()=>add(`Lámpara litofanía ${$('#lsize').selectedOptions[0].text.split(' ·')[0]} (${src?'adjuntaré la foto':'foto pendiente'})`,+$('#lsize').value);
+
+/* ===== Hogar ===== */
+const H=[
+ {n:'Macetero geométrico 12 cm',p:14,d:'Con plato. Blanco, negro, terracota o salvia.',s:'<path d="M80 60h80l-12 70H92z" fill="#f4f1ec" stroke="#1c1a26" stroke-width="3"/><path d="M80 60l20 35 20-35 20 35 20-35" fill="none" stroke="#1c1a26" stroke-width="2"/><path d="M120 60c-10-25 5-35 0-45M120 60c18-20 30-12 28-30" stroke="#2f9e6a" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="82" y="130" width="76" height="10" rx="5" fill="#1c1a26"/>'},
+ {n:'Jarrón ondulado 20 cm',p:17,d:'Color degradado. Para flores secas o pampas.',s:'<defs><linearGradient id="jg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a3c"/><stop offset="1" stop-color="#2f5bff"/></linearGradient></defs><path d="M100 22h40c-4 20 18 40 18 70s-14 46-38 46-38-16-38-46 22-50 18-70z" fill="url(#jg)"/><g stroke="#fff" stroke-opacity=".35" fill="none">'+[42,62,82,102,122].map(y=>`<path d="M88 ${y}q8 -5 16 0t16 0 16 0 16 0"/>`).join('')+'</g>'},
+ {n:'Portallaves con apellido',p:24,d:'4 ganchos y bandeja para cartas.',s:'<rect x="50" y="45" width="140" height="50" rx="8" fill="#2f5bff"/><text x="120" y="77" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="18" fill="#fff">Casa García</text>'+[70,105,140,175].map(x=>`<path d="M${x} 95v18q0 10 10 10" stroke="#2f5bff" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')},
+ {n:'Set 6 posavasos',p:14,d:'Hexagonales, con soporte. Con iniciales +3 €.',s:[[95,65],[145,65],[120,105]].map(([x,y],i)=>`<path d="M${x} ${y-26}l22 13v26l-22 13-22-13v-26z" fill="${['#ff5a3c','#f5c542','#1c1a26'][i]}"/>`).join('')},
+ {n:'Organizador de cajón a medida',p:25,d:'Nos das las medidas y lo diseñamos.',s:'<rect x="45" y="40" width="150" height="90" rx="8" fill="#f4f1ec" stroke="#1c1a26" stroke-width="3"/><path d="M105 40v90M105 85h90M150 85v45" stroke="#1c1a26" stroke-width="3"/><rect x="55" y="53" width="40" height="8" rx="4" fill="#ff5a3c"/><rect x="115" y="53" width="70" height="8" rx="4" fill="#2f5bff"/>'},
+ {n:'Soporte de pared para auriculares',p:12,d:'En PETG. Negro, blanco o gris.',s:'<rect x="70" y="35" width="16" height="90" rx="4" fill="#1c1a26"/><path d="M86 65h60q14 0 14 14v6" stroke="#1c1a26" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M130 90a30 30 0 0 1 60 0v25" stroke="#ff5a3c" stroke-width="8" fill="none"/>'}];
+$('#cards').innerHTML=H.map((x,i)=>`<div class="card"><svg viewBox="0 0 240 160" role="img" aria-label="${x.n}">${x.s}</svg><h3>${x.n}</h3><p class="note">${x.d}</p><div class="row"><b>${x.p} €</b><button type="button" class="btn gh sm" data-h="${i}">Añadir</button></div></div>`).join('');
+$('#cards').onclick=e=>{const b=e.target.closest('button[data-h]');if(!b)return;const x=H[+b.dataset.h];add(x.n,x.p)};
+
+/* ===== Pedido ===== */
+function add(t,p){cart.push({t,p});save();renderCart();const c=$('.cartb');c.style.transform='scale(1.08)';setTimeout(()=>c.style.transform='',250)}
+const SHIP={min:15,free:35,price:5.9};
+const isShip=()=>$('#od').value==='Envío a domicilio';
+const sub=()=>cart.reduce((s,x)=>s+x.p,0);
+const shipCost=()=>!isShip()?0:sub()>=SHIP.free?0:SHIP.price;
+function renderCart(){$('#cartCount').textContent=cart.length;
+ $('#cart').innerHTML=cart.length?cart.map((x,i)=>`<li><span>${esc(x.t)}</span><span><b>${eur0(x.p)}</b><button type="button" class="btn gh sm" data-x="${i}">Quitar</button></span></li>`).join(''):'<li class="note">Aún no has añadido nada. Sube una pieza o personaliza un regalo.</li>';
+ const S=sub(),sh=isShip();let n;
+ $('#shipline').hidden=!sh||S<SHIP.min;$('#shipv').textContent=shipCost()?eur(shipCost()):'Gratis';
+ if(!sh)n='Entrega en mano gratis en nuestra zona.';
+ else if(S<SHIP.min)n=`El envío a domicilio es para pedidos desde ${SHIP.min} € (te faltan ${eur(SHIP.min-S)}). Si estás lejos y tu pedido es pequeño, pídelo por Wallapop con envío desde 2,39 €.`;
+ else if(S<SHIP.free)n=`Envío con seguimiento a península. Te faltan ${eur(SHIP.free-S)} para el envío gratis.`;
+ else n='Tu pedido tiene envío gratis.';
+ $('#shipnote').textContent=n;$('#shipnote').style.color=sh&&S<SHIP.min?'#c4351b':'';
+ $('#tot').textContent=eur0(S+(sh&&S>=SHIP.min?shipCost():0))}
+$('#od').addEventListener('change',()=>{$('#addr').hidden=!isShip();renderCart()});
+$('#cart').onclick=e=>{const b=e.target.closest('button[data-x]');if(!b)return;cart.splice(+b.dataset.x,1);save();renderCart()};
+const PHONE='34600000000',MAIL='hola@hilvana.es';
+$('#of').addEventListener('submit',e=>{e.preventDefault();
+ if(!cart.length){$('#shipnote').textContent='Añade algo al pedido antes de enviarlo.';return}
+ if(isShip()&&sub()<SHIP.min){renderCart();$('#shipnote').scrollIntoView({block:'center'});return}
+ const l=[`Hola, soy ${$('#on').value.trim()}. Quiero hacer este pedido:`,...cart.map(x=>`- ${x.t}: ${eur0(x.p)}`)];
+ if(isShip())l.push(`Envío: ${shipCost()?eur(shipCost()):'gratis'}`);
+ l.push(`Total: ${$('#tot').textContent}`,`Entrega: ${$('#od').value}${$('#oz').value.trim()?' ('+$('#oz').value.trim()+')':''}`);
+ if(isShip())l.push(`Dirección: ${$('#oa').value.trim()}, ${$('#ocp').value.trim()} ${$('#oz').value.trim()}`,`Teléfono: ${$('#ot').value.trim()}`);
+ if($('#ox').value.trim())l.push('Detalles: '+$('#ox').value.trim());
+ if(cart.some(x=>x.t.startsWith('Pieza 3D')))l.push('Os adjunto el archivo 3D.');
+ const m=l.join('\n');$('#msg').textContent=m;$('#out').hidden=false;
+ $('#wa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(m);
+ $('#em').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Pedido Hilvana')+'&body='+encodeURIComponent(m)});
+$('#cp').onclick=()=>{navigator.clipboard.writeText($('#msg').textContent).then(()=>$('#cp').textContent='Copiado',()=>$('#cp').textContent='Selecciona y copia el texto')};
+
+initViewer();setPart('Soporte de móvil (ejemplo)',sample(),null,'Modelo de ejemplo. Arrastra el tuyo sobre el visor o pulsa «Cargar STL o 3MF».');
+draw();lith();renderCart();document.fonts&&document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>
