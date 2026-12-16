@@ -7,7 +7,7 @@
 <meta name="description" content="Hilvana, taller de impresión 3D: sube tu STL o 3MF y conoce el precio al instante, regalos con nombre, litofanías con tu foto y detalles para bodas, comuniones y empresas. Entrega en una semana.">
 <link rel="canonical" href="https://hilvana3d.es/">
 <meta property="og:type" content="website"><meta property="og:title" content="Hilvana · Impresión 3D a medida y regalos personalizados"><meta property="og:description" content="Presupuesto instantáneo de tu modelo 3D, regalos con nombre y detalles para eventos. Entrega en una semana."><meta property="og:url" content="https://hilvana3d.es/"><meta property="og:locale" content="es_ES">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Hilvana","url":"https://hilvana3d.es/","email":"uzumyha@gmail.com","description":"Taller de impresión 3D: piezas a medida, regalos personalizados y detalles para eventos."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Hilvana","url":"https://hilvana3d.es/","email":"pedidos@hilvana3d.es","description":"Taller de impresión 3D: piezas a medida, regalos personalizados y detalles para eventos."}</script>
 <title>Hilvana taller 3D</title>
 <meta name="claude:search" content="Web de Hilvana, un taller de impresión 3D: laminador online para subir STL o 3MF, verlo en 3D con vista por capas y obtener el precio con desglose; biblioteca enlazada a MakerWorld y MakerLab para elegir modelos y pedirlos impresos; regalos con nombre, litofanías con tu foto, detalles para bodas, comuniones y empresas con calculadora por cantidad, y un carrito que prepara el pedido por email, y una sección de envíos y devoluciones con tarifas por importe. Incluye aviso automático de la próxima campaña, garantías visibles y envoltorio de regalo. Diseño sereno en tonos agua y salvia, con menú de iconos y barra inferior en el móvil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -401,7 +401,7 @@ textarea{min-height:96px}
 <p style="margin:18px 0 8px"><b>Mensaje listo.</b> Envíalo por email (o cópialo) y respondemos el mismo día.</p>
 <div id="msg"></div>
 <div class="acts"><a class="btn" id="wa" href="#">Abrir WhatsApp</a><a class="btn gh" id="em" href="#">Abrir email</a><button type="button" class="btn gh" id="cp">Copiar</button></div>
-<p class="note" style="margin-top:10px">Email: uzumyha@gmail.com</p>
+<p class="note" style="margin-top:10px">Email: pedidos@hilvana3d.es</p>
 </div>
 </form>
 </div></section>
@@ -451,7 +451,7 @@ footer{background:#0f2a30;color:#e4efee}footer .wrap{display:flex;justify-conten
 footer a{margin-right:16px}footer .note{color:inherit;opacity:.7}
 </style>
 <footer class="band" style="padding-block:44px"><div class="wrap">
-<div><b style="font-size:20px">Hilvana · taller de impresión 3D</b><br>Regalos personalizados, piezas a medida y detalles para eventos.<br>Email: uzumyha@gmail.com</div>
+<div><b style="font-size:20px">Hilvana · taller de impresión 3D</b><br>Regalos personalizados, piezas a medida y detalles para eventos.<br>Email: pedidos@hilvana3d.es</div>
 <div><a href="#aviso">Aviso legal</a><a href="#aviso">Privacidad</a><a href="#envios">Envíos y devoluciones</a>
 <p id="aviso" class="note" style="margin-top:10px">Titular, NIF y domicilio del vendedor: completar antes de publicar. MakerWorld y MakerLab son servicios de Bambu Lab; Hilvana no está afiliada a Bambu Lab.</p></div>
 </div></footer>
@@ -731,7 +731,7 @@ function renderCart(){$('#cartCount').textContent=$('#cartCount2').textContent=c
 $('#gift').addEventListener('change',renderCart);
 $('#od').addEventListener('change',renderCart);
 $('#cart').onclick=e=>{const b=e.target.closest('button[data-x]');if(!b)return;cart.splice(+b.dataset.x,1);save();renderCart()};
-const PHONE='',MAIL='uzumyha@gmail.com'; /* PHONE: tu móvil con 34 delante, sin espacios, para activar el botón de WhatsApp */
+const PHONE='',MAIL='pedidos@hilvana3d.es'; /* PHONE: tu móvil con 34 delante, sin espacios, para activar el botón de WhatsApp */
 if(!PHONE)$('#wa').style.display='none';
 $('#of').addEventListener('submit',e=>{e.preventDefault();
  if(!cart.length){$('#shipnote').textContent='Añade algo al pedido antes de enviarlo.';return}
