@@ -406,8 +406,8 @@ textarea{min-height:96px}
 <p class="lead">Lo tienes en una semana desde que apruebas la vista previa. Todos los pedidos salen con seguimiento.</p>
 <div class="ship">
 <div class="card"><span class="note">En nuestra zona</span><b class="n">Gratis</b><span class="note">Entrega en mano</span></div>
-<div class="card"><span class="note">Pedidos de menos de 15 €</span><b class="n">Desde 2,39 €</b><span class="note">Por Wallapop Envíos</span></div>
-<div class="card"><span class="note">De 15 € a 35 €</span><b class="n">5,90 €</b><span class="note">Mensajería a la península</span></div>
+<div class="card"><span class="note">Pedidos de menos de 25 €</span><b class="n">Desde 2,39 €</b><span class="note">Por Wallapop Envíos</span></div>
+<div class="card"><span class="note">De 25 € a 35 €</span><b class="n">5,90 €</b><span class="note">Mensajería a la península</span></div>
 <div class="card"><span class="note">Más de 35 €</span><b class="n">Gratis</b><span class="note">Mensajería a la península</span></div>
 </div>
 <div class="pol">
@@ -424,7 +424,7 @@ textarea{min-height:96px}
 <details><summary>¿Podéis imprimir cualquier modelo de MakerWorld?</summary><p>Los que su autor permite usar comercialmente, o con su licencia comercial. Muchos modelos son solo para uso personal: en ese caso te avisamos y te proponemos uno parecido.</p></details>
 <details><summary>¿Cuánto tarda?</summary><p>Una semana desde que apruebas la vista previa, con entrega en mano o envío incluido en ese plazo. Si lo necesitas antes, elige el plazo urgente (2–3 días, +30 %).</p></details>
 <details><summary>¿Cómo pago?</summary><p>No se paga nada al hacer el pedido. Cuando apruebas la vista previa te enviamos un enlace de pago seguro con tarjeta, o los datos para transferencia.</p></details>
-<details><summary>¿Cómo se envía?</summary><p>En nuestra zona, entrega en mano sin coste. A domicilio enviamos pedidos desde 15 € por mensajería con seguimiento a la península: 5,90 €, y gratis desde 35 €. Para pedidos más pequeños fuera de nuestra zona, pídelo por Wallapop con envío desde 2,39 €.</p></details>
+<details><summary>¿Cómo se envía?</summary><p>En nuestra zona, entrega en mano sin coste. Pedidos de menos de 25 €: los enviamos por Wallapop Envíos, desde 2,39 €; te creamos un anuncio reservado con tu pedido y lo compras con envío en la app. Desde 25 €: mensajería con seguimiento a la península por 5,90 €, y gratis desde 35 €.</p></details>
 <details><summary>¿Qué material usáis y cómo se cuida?</summary><p>PLA para decoración y regalos, PETG para exterior o piezas que sufren, TPU para piezas flexibles. Evita el sol directo y las fuentes de calor; no apto para lavavajillas ni para contacto con alimentos.</p></details>
 <details><summary>¿Son juguetes?</summary><p>No. Son artículos decorativos con piezas pequeñas: mantener fuera del alcance de menores de 3 años.</p></details>
 <details><summary>¿Puedo devolver un producto personalizado?</summary><p>Los productos hechos según tus indicaciones no admiten desistimiento, pero si llega con un defecto lo reponemos sin coste.</p></details>
@@ -694,31 +694,33 @@ $('#cards').onclick=e=>{const b=e.target.closest('button[data-h]');if(!b)return;
 
 /* ===== Pedido ===== */
 function add(t,p){cart.push({t,p});save();renderCart();const c=$('.cartb');c.style.transform='scale(1.08)';setTimeout(()=>c.style.transform='',250);const b=$('#cartCount2');b.style.transform='scale(1.4)';setTimeout(()=>b.style.transform='',250)}
-const SHIP={min:15,free:35,price:5.9};
+const SHIP={min:25,free:35,price:5.9};
 const isShip=()=>$('#od').value==='Envío a domicilio';
 const sub=()=>cart.reduce((s,x)=>s+(x.p||0),0);
-const shipCost=()=>!isShip()?0:sub()>=SHIP.free?0:SHIP.price;
+const wallapop=()=>isShip()&&sub()<SHIP.min;
+const shipCost=()=>!isShip()||wallapop()?0:sub()>=SHIP.free?0:SHIP.price;
 function renderCart(){$('#cartCount').textContent=$('#cartCount2').textContent=cart.length;
  $('#cart').innerHTML=cart.length?cart.map((x,i)=>`<li><span>${esc(x.t)}</span><span><b>${x.p==null?'A presupuestar':eur0(x.p)}</b><button type="button" class="btn gh sm" data-x="${i}">Quitar</button></span></li>`).join(''):'<li class="note">Aún no has añadido nada. Sube una pieza o personaliza un regalo.</li>';
  const S=sub(),sh=isShip();let n;
- $('#shipline').hidden=!sh||S<SHIP.min;$('#shipv').textContent=shipCost()?eur(shipCost()):'Gratis';
+ $('#shipline').hidden=!sh;$('#shipv').textContent=wallapop()?'Por Wallapop, desde 2,39 €':shipCost()?eur(shipCost()):'Gratis';
+ $('#addr').hidden=!sh||wallapop();
  if(!sh)n='Entrega en mano gratis en nuestra zona.';
- else if(S<SHIP.min)n=`El envío a domicilio es para pedidos desde ${SHIP.min} € (te faltan ${eur(SHIP.min-S)}). Si estás lejos y tu pedido es pequeño, pídelo por Wallapop con envío desde 2,39 €.`;
+ else if(S<SHIP.min)n=`Los pedidos de menos de ${SHIP.min} € se envían por Wallapop Envíos: te creamos un anuncio reservado con tu pedido y lo compras con envío en la app (desde 2,39 €, lo pagas allí). Necesitas la app de Wallapop. Desde ${SHIP.min} € (te faltan ${eur(SHIP.min-S)}) puedes elegir mensajería directa.`;
  else if(S<SHIP.free)n=`Envío con seguimiento a península. Te faltan ${eur(SHIP.free-S)} para el envío gratis.`;
  else n='Tu pedido tiene envío gratis.';
- $('#shipnote').textContent=n;$('#shipnote').style.color=sh&&S<SHIP.min?'#c4351b':'';
- $('#tot').textContent=eur0(S+(sh&&S>=SHIP.min?shipCost():0))}
-$('#od').addEventListener('change',()=>{$('#addr').hidden=!isShip();renderCart()});
+ $('#shipnote').textContent=n;$('#shipnote').style.color='';
+ $('#tot').textContent=eur0(S+shipCost())}
+$('#od').addEventListener('change',renderCart);
 $('#cart').onclick=e=>{const b=e.target.closest('button[data-x]');if(!b)return;cart.splice(+b.dataset.x,1);save();renderCart()};
 const PHONE='',MAIL='uzumyha@gmail.com'; /* PHONE: tu móvil con 34 delante, sin espacios, para activar el botón de WhatsApp */
 if(!PHONE)$('#wa').style.display='none';
 $('#of').addEventListener('submit',e=>{e.preventDefault();
  if(!cart.length){$('#shipnote').textContent='Añade algo al pedido antes de enviarlo.';return}
- if(isShip()&&sub()<SHIP.min){renderCart();$('#shipnote').scrollIntoView({block:'center'});return}
  const l=[`Hola, soy ${$('#on').value.trim()}. Quiero hacer este pedido:`,...cart.map(x=>`- ${x.t}: ${x.p==null?'a presupuestar':eur0(x.p)}`)];
- if(isShip())l.push(`Envío: ${shipCost()?eur(shipCost()):'gratis'}`);
+ if(wallapop())l.push('Envío: por Wallapop Envíos. Pasadme el enlace del anuncio reservado y lo compro en la app.');
+ else if(isShip())l.push(`Envío: ${shipCost()?eur(shipCost()):'gratis'}`);
  l.push(`Total: ${$('#tot').textContent}`,`Entrega: ${$('#od').value}${$('#oz').value.trim()?' ('+$('#oz').value.trim()+')':''}`);
- if(isShip())l.push(`Dirección: ${$('#oa').value.trim()}, ${$('#ocp').value.trim()} ${$('#oz').value.trim()}`,`Teléfono: ${$('#ot').value.trim()}`);
+ if(isShip()&&!wallapop())l.push(`Dirección: ${$('#oa').value.trim()}, ${$('#ocp').value.trim()} ${$('#oz').value.trim()}`,`Teléfono: ${$('#ot').value.trim()}`);
  if($('#ox').value.trim())l.push('Detalles: '+$('#ox').value.trim());
  if(cart.some(x=>x.t.startsWith('Pieza 3D')))l.push('Os adjunto el archivo 3D.');
  const m=l.join('\n');$('#msg').textContent=m;$('#out').hidden=false;
