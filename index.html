@@ -4,8 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1d7279">
+<meta name="description" content="Hilvana, taller de impresión 3D: sube tu STL o 3MF y conoce el precio al instante, regalos con nombre, litofanías con tu foto y detalles para bodas, comuniones y empresas. Entrega en una semana.">
+<link rel="canonical" href="https://antoniothemax.github.io/hilvana/">
+<meta property="og:type" content="website"><meta property="og:title" content="Hilvana · Impresión 3D a medida y regalos personalizados"><meta property="og:description" content="Presupuesto instantáneo de tu modelo 3D, regalos con nombre y detalles para eventos. Entrega en una semana."><meta property="og:url" content="https://antoniothemax.github.io/hilvana/"><meta property="og:locale" content="es_ES">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Hilvana","url":"https://antoniothemax.github.io/hilvana/","email":"uzumyha@gmail.com","description":"Taller de impresión 3D: piezas a medida, regalos personalizados y detalles para eventos."}</script>
 <title>Hilvana taller 3D</title>
-<meta name="claude:search" content="Web de Hilvana, un taller de impresión 3D: laminador online para subir STL o 3MF, verlo en 3D con vista por capas y obtener el precio con desglose; biblioteca enlazada a MakerWorld y MakerLab para elegir modelos y pedirlos impresos; regalos con nombre, litofanías con tu foto, detalles para bodas, comuniones y empresas con calculadora por cantidad, y un carrito que prepara el pedido por email, y una sección de envíos y devoluciones con tarifas por importe. Diseño sereno en tonos agua y salvia, con menú de iconos y barra inferior en el móvil.">
+<meta name="claude:search" content="Web de Hilvana, un taller de impresión 3D: laminador online para subir STL o 3MF, verlo en 3D con vista por capas y obtener el precio con desglose; biblioteca enlazada a MakerWorld y MakerLab para elegir modelos y pedirlos impresos; regalos con nombre, litofanías con tu foto, detalles para bodas, comuniones y empresas con calculadora por cantidad, y un carrito que prepara el pedido por email, y una sección de envíos y devoluciones con tarifas por importe. Incluye aviso automático de la próxima campaña, garantías visibles y envoltorio de regalo. Diseño sereno en tonos agua y salvia, con menú de iconos y barra inferior en el móvil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Pacifico&family=Fredoka:wght@600&display=swap" rel="stylesheet">
@@ -112,6 +116,15 @@ header.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(4vw,1
 @media(max-width:980px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.door{min-height:150px;padding:14px}.door h3{font-size:16px}.door p{display:none}.door .go{width:30px;height:30px;left:12px;top:12px}.doors{gap:10px}}
 </style>
+<style>
+.promo{display:flex;align-items:center;justify-content:center;gap:10px 14px;flex-wrap:wrap;text-align:center;padding:10px max(4vw,16px);background:#0f2a30;color:#e9f4f2;font-size:14px;font-weight:600}
+.promo a{color:#0f2a30;background:#7cc6c3;border-radius:99px;padding:5px 12px;text-decoration:none;font-weight:800}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.trust div{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:700;background:var(--sf);border-radius:14px;padding:12px 14px;box-shadow:var(--sh)}
+.trust i{flex:none;width:28px;height:28px;border-radius:9px;background:var(--ac2);color:var(--ac);display:grid;place-items:center;font-style:normal;font-weight:800}
+@media(max-width:860px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.trust div{font-size:13px;padding:10px}}
+</style>
+<div class="promo" id="promo" hidden><span id="promot"></span><a id="promol" href="#regalos">Ver regalos</a></div>
 <section class="band intro" id="inicio"><div class="wrap">
 <h1>Imprimimos lo que imaginas, capa a capa</h1>
 <p class="lead">Sube tu archivo y laminalo aquí mismo, elige un modelo de la mayor biblioteca 3D o personaliza un regalo. Lo imprimimos y lo tienes en una semana.</p>
@@ -121,6 +134,7 @@ header.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(4vw,1
 <a class="door d3" href="#regalos"><svg class="art" viewBox="0 0 200 160" aria-hidden="true"><rect x="62" y="58" width="120" height="84" rx="10" fill="#e8734f"/><rect x="54" y="42" width="136" height="24" rx="8" fill="#f08f6e"/><rect x="114" y="42" width="16" height="100" fill="#ffd37a"/><path d="M122 42c-18 0-30-10-26-20s20-4 26 20c6-24 22-30 26-20s-8 20-26 20" fill="none" stroke="#ffd37a" stroke-width="7"/></svg><i class="go"><svg class="ico"><use href="#i-gift"/></svg></i><h3>Regalos con nombre</h3><p>Llaveros, carteles y lámparas con tu foto.</p></a>
 <a class="door d4" href="#eventos"><svg class="art" viewBox="0 0 200 160" aria-hidden="true"><g transform="rotate(-12 130 80)"><rect x="70" y="40" width="70" height="34" rx="17" fill="#7a5bd0"/><rect x="100" y="84" width="70" height="34" rx="17" fill="#2a8a8f"/><rect x="60" y="96" width="34" height="34" rx="17" fill="#f0a35e"/><circle cx="84" cy="57" r="6" fill="#f3eefb"/><circle cx="114" cy="101" r="6" fill="#f3eefb"/></g><path d="M175 20l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#f0a35e"/></svg><i class="go"><svg class="ico"><use href="#i-party"/></svg></i><h3>Eventos y empresas</h3><p>Detalles de boda, comunión y regalos con tu logo.</p></a>
 </div>
+<div class="trust"><div><i>1</i>Vista previa antes de imprimir</div><div><i>2</i>Pagas solo al aprobarla</div><div><i>3</i>Reposición si llega dañado</div><div><i>4</i>En tus manos en una semana</div></div>
 </div></section>
 
 <style>
@@ -366,7 +380,9 @@ textarea{min-height:96px}
 <h2 style="font-size:32px">Tu pedido</h2>
 <ul class="cart" id="cart"></ul>
 <div id="shipline" class="ctot" hidden style="margin-top:6px"><span class="note">Envío</span><span id="shipv" style="font-weight:700"></span></div>
+<label class="gift" for="gift" style="display:flex;gap:10px;align-items:center;margin:12px 0;color:var(--ink);font-size:15px"><input type="checkbox" id="gift" style="width:22px;min-height:22px;accent-color:var(--ac)"> Envoltorio de regalo con tarjeta escrita a mano (+2 €)</label>
 <div class="ctot"><span class="note">Total orientativo</span><b id="tot">0 €</b></div>
+<div id="freebar" hidden style="height:8px;border-radius:99px;background:var(--sf2);overflow:hidden;margin:8px 0 4px"><i id="freebari" style="display:block;height:100%;width:0;background:var(--ac);border-radius:99px;transition:width .3s"></i></div>
 <p class="note" id="shipnote"></p>
 </div>
 <form class="card" id="of">
@@ -698,6 +714,7 @@ const SHIP={min:25,free:35,price:5.9};
 const isShip=()=>$('#od').value==='Envío a domicilio';
 const sub=()=>cart.reduce((s,x)=>s+(x.p||0),0);
 const wallapop=()=>isShip()&&sub()<SHIP.min;
+const giftCost=()=>$('#gift').checked&&cart.length?2:0;
 const shipCost=()=>!isShip()||wallapop()?0:sub()>=SHIP.free?0:SHIP.price;
 function renderCart(){$('#cartCount').textContent=$('#cartCount2').textContent=cart.length;
  $('#cart').innerHTML=cart.length?cart.map((x,i)=>`<li><span>${esc(x.t)}</span><span><b>${x.p==null?'A presupuestar':eur0(x.p)}</b><button type="button" class="btn gh sm" data-x="${i}">Quitar</button></span></li>`).join(''):'<li class="note">Aún no has añadido nada. Sube una pieza o personaliza un regalo.</li>';
@@ -709,7 +726,9 @@ function renderCart(){$('#cartCount').textContent=$('#cartCount2').textContent=c
  else if(S<SHIP.free)n=`Envío con seguimiento a península. Te faltan ${eur(SHIP.free-S)} para el envío gratis.`;
  else n='Tu pedido tiene envío gratis.';
  $('#shipnote').textContent=n;$('#shipnote').style.color='';
- $('#tot').textContent=eur0(S+shipCost())}
+ const fb=sh&&!wallapop()&&S<SHIP.free;$('#freebar').hidden=!fb;if(fb)$('#freebari').style.width=Math.min(100,S/SHIP.free*100)+'%';
+ $('#tot').textContent=eur0(S+shipCost()+giftCost())}
+$('#gift').addEventListener('change',renderCart);
 $('#od').addEventListener('change',renderCart);
 $('#cart').onclick=e=>{const b=e.target.closest('button[data-x]');if(!b)return;cart.splice(+b.dataset.x,1);save();renderCart()};
 const PHONE='',MAIL='uzumyha@gmail.com'; /* PHONE: tu móvil con 34 delante, sin espacios, para activar el botón de WhatsApp */
@@ -717,6 +736,7 @@ if(!PHONE)$('#wa').style.display='none';
 $('#of').addEventListener('submit',e=>{e.preventDefault();
  if(!cart.length){$('#shipnote').textContent='Añade algo al pedido antes de enviarlo.';return}
  const l=[`Hola, soy ${$('#on').value.trim()}. Quiero hacer este pedido:`,...cart.map(x=>`- ${x.t}: ${x.p==null?'a presupuestar':eur0(x.p)}`)];
+ if(giftCost())l.push('Envoltorio de regalo con tarjeta: 2 €');
  if(wallapop())l.push('Envío: por Wallapop Envíos. Pasadme el enlace del anuncio reservado y lo compro en la app.');
  else if(isShip())l.push(`Envío: ${shipCost()?eur(shipCost()):'gratis'}`);
  l.push(`Total: ${$('#tot').textContent}`,`Entrega: ${$('#od').value}${$('#oz').value.trim()?' ('+$('#oz').value.trim()+')':''}`);
@@ -730,6 +750,15 @@ $('#cp').onclick=()=>{navigator.clipboard.writeText($('#msg').textContent).then(
 
 
 
+
+/* ===== Próxima campaña (se actualiza sola) ===== */
+{const t=new Date();t.setHours(0,0,0,0);const Y=t.getFullYear();
+ const madre=y=>{const d=new Date(y,4,1);d.setDate(1+(7-d.getDay())%7);return d};
+ const C=y=>[['Navidad',new Date(y,11,25),'#regalos'],['Reyes',new Date(y,0,6),'#regalos'],['San Valentín',new Date(y,1,14),'#litofania'],['el Día del Padre',new Date(y,2,19),'#regalos'],['el Día de la Madre',madre(y),'#litofania'],['la vuelta al cole',new Date(y,8,8),'#regalos']];
+ const all=[...C(Y),...C(Y+1)].filter(c=>c[1]>t).sort((a,b)=>a[1]-b[1]);const c=all[0];
+ if(c){const days=Math.round((c[1]-t)/864e5),dl=new Date(c[1]);dl.setDate(dl.getDate()-8);const f=d=>d.toLocaleDateString('es-ES',{day:'numeric',month:'long'});let m='';
+  if(days<=45){if(dl>=t)m=`Para ${c[0]}: haz tu pedido antes del ${f(dl)} y lo tienes a tiempo.`;else if(days>=4)m=`¿Para ${c[0]}? Elige el plazo urgente (2–3 días) y aún llegas.`;}
+  if(m){$('#promot').textContent=m;$('#promol').href=c[2];$('#promo').hidden=false}}}
 /* ===== Menú activo según la sección ===== */
 const links=[...document.querySelectorAll('[data-s]')];
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.id==='litofania'||en.target.id==='hogar'?'regalos':en.target.id;links.forEach(a=>a.classList.toggle('on',a.dataset.s===id))}})},{rootMargin:'-45% 0px -50% 0px'});
