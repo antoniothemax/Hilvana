@@ -2,31 +2,35 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d7279">
 <title>Hilvana taller 3D</title>
-<meta name="claude:search" content="Web de un taller de impresión 3D con presupuesto instantáneo: subes un archivo STL o 3MF, lo ves en un visor 3D sobre la placa de impresión y obtienes el desglose de costes (material, tiempo de impresora, preparación, servicio e IVA). Incluye configurador de regalos con nombre, vista previa de litofanías con tu foto, catálogo de hogar y un carrito que prepara el pedido por WhatsApp o email. Diseño limpio y sereno con un fondo animado suave en tonos agua, salvia y arena, con líneas finas que recuerdan las capas de impresión.">
+<meta name="claude:search" content="Web de Hilvana, un taller de impresión 3D: laminador online para subir STL o 3MF, verlo en 3D con vista por capas y obtener el precio con desglose; biblioteca enlazada a MakerWorld y MakerLab para elegir modelos y pedirlos impresos; regalos con nombre, litofanías con tu foto, detalles para bodas, comuniones y empresas con calculadora por cantidad, y un carrito que prepara el pedido por email. Diseño sereno en tonos agua y salvia, con menú de iconos y barra inferior en el móvil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Pacifico&family=Fredoka:wght@600&display=swap" rel="stylesheet">
 <style>
-/* Plan: fondo animado muy lento en azul agua, salvia y arena (tonos asociados a calma y confianza), tarjetas blancas translúcidas, tinta oscura y un acento verde azulado profundo. La noche es la misma idea en mar profundo. */
-:root{color-scheme:light dark;--bg:light-dark(#eaf3f2,#0d1a1d);--sf:light-dark(rgb(255 255 255/.86),rgb(24 32 38/.86));--sf2:light-dark(#f0eeea,#23232c);--ink:light-dark(#15141a,#f1f0ec);--mu:light-dark(#6b6975,#a6a3b3);--ln:light-dark(#e6e3de,#2e2e38);--ac:light-dark(#1d7279,#5cc3c4);--ac2:light-dark(#dff0ee,#12302f);--ok:light-dark(#18864f,#5ad69a);--sh:0 1px 2px rgb(20 20 30/.05),0 12px 32px -12px rgb(20 20 30/.18)}
+/* Plan: fondo animado muy lento en agua, salvia y arena; tarjetas blancas translúcidas; tinta oscura; acento verde azulado profundo. Menú de iconos arriba en escritorio y barra de pestañas abajo en el móvil. */
+:root{color-scheme:light dark;--bg:light-dark(#eaf3f2,#0d1a1d);--sf:light-dark(rgb(255 255 255/.88),rgb(24 32 38/.88));--sf2:light-dark(#eef1ef,#22303a);--ink:light-dark(#13181b,#eef3f2);--mu:light-dark(#5f6b70,#9fb0b5);--ln:light-dark(#dfe6e4,#2c3a42);--ac:light-dark(#1d7279,#5cc3c4);--ac2:light-dark(#dcefec,#12302f);--onac:light-dark(#fff,#0b1a1c);--ok:light-dark(#18864f,#5ad69a);--sh:0 1px 2px rgb(10 40 45/.05),0 18px 40px -18px rgb(10 40 45/.22);--r:22px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px;scroll-behavior:smooth}
-html{background:var(--bg)}body{margin:0;background:transparent;color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.05;margin:0 0 .45em;letter-spacing:-.02em}h2{font-size:clamp(30px,4vw,46px);font-weight:800}h3{font-size:18px;font-weight:700;letter-spacing:0}
-p{max-width:62ch;margin:0 0 1em}a{color:inherit}img{max-width:100%}
-.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.lead{font-size:18px;color:var(--mu)}
-.btn{font:700 16px Manrope,sans-serif;min-height:48px;padding:12px 22px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,opacity .15s}
-.btn:hover{transform:translateY(-1px)}.btn.ac{background:var(--ac);color:light-dark(#fff,#0d1a1d)}.btn.gh{background:var(--sf2);color:var(--ink)}.btn.sm{min-height:40px;padding:8px 14px;font-size:14px;border-radius:12px}
-input,select,textarea{font:16px Manrope,sans-serif;min-height:46px;padding:10px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);color:var(--ink);width:100%}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html{background:var(--bg);scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:transparent;color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.06;margin:0 0 .45em;letter-spacing:-.02em}h2{font-size:clamp(28px,4vw,44px);font-weight:800}h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
+p{max-width:64ch;margin:0 0 1em}a{color:inherit}
+.band{padding-block:clamp(44px,6vw,96px);padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right))}.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(16px,1.6vw,18px);color:var(--mu)}
+.btn{font:700 16px Manrope,sans-serif;min-height:48px;padding:12px 22px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}.btn.ac{background:var(--ac);color:var(--onac);box-shadow:0 8px 20px -8px var(--ac)}.btn.gh{background:var(--sf2);color:var(--ink)}.btn.sm{min-height:40px;padding:8px 14px;font-size:14px;border-radius:12px}
+input,select,textarea{font:16px Manrope,sans-serif;min-height:46px;padding:10px 14px;border:1px solid var(--ln);border-radius:12px;background:light-dark(#fff,#18232a);color:var(--ink);width:100%}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}label,.lb{font-weight:700;font-size:13px;display:block;margin:16px 0 6px;color:var(--mu)}
-.note{font-size:13px;color:var(--mu)}.card{background:var(--sf);border-radius:24px;box-shadow:var(--sh)}
-.seg{display:flex;background:var(--sf2);border-radius:12px;padding:4px;gap:4px}.seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--mu);font:700 14px Manrope,sans-serif;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
-.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:36px;height:36px;border-radius:50%;border:2px solid var(--ln);cursor:pointer;padding:0}.sw button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.note{font-size:13px;color:var(--mu)}.card{background:var(--sf);border-radius:var(--r);box-shadow:var(--sh);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.seg{display:flex;background:var(--sf2);border-radius:12px;padding:4px;gap:4px}.seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--mu);font:700 14px Manrope,sans-serif;cursor:pointer;padding:0 6px;line-height:1.1}
+.seg button small{display:block;font-weight:600;font-size:11px;opacity:.8}
+.seg button[aria-pressed=true]{background:light-dark(#fff,#2f3f49);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:34px;height:34px;border-radius:50%;border:2px solid var(--ln);cursor:pointer;padding:0}.sw button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -42,62 +46,129 @@ input,select,textarea{font:16px Manrope,sans-serif;min-height:46px;padding:10px 
 </style>
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
 
-<style>
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
-nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px)}
-.logo{font-weight:800;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:10px;flex:none}
-.logo i{width:26px;height:26px;border-radius:8px;background:repeating-linear-gradient(0deg,#1d7279 0 3px,#7cc6c3 3px 5px);box-shadow:inset 0 0 0 1px rgb(0 0 0/.06)}
-nav .links{display:flex;gap:22px;overflow-x:auto;font-size:15px;font-weight:600;color:var(--mu);flex:1;scrollbar-width:none}nav .links a{text-decoration:none;white-space:nowrap;padding:6px 0}nav .links a:hover{color:var(--ink)}
-.cartb b{background:var(--ac);color:light-dark(#fff,#0d1a1d);border-radius:99px;padding:0 8px;font-size:13px;line-height:22px}
-</style>
-<nav><div class="wrap">
-<a class="logo" href="#presupuesto"><i></i>Hilvana</a>
-<div class="links"><a href="#presupuesto">Presupuesto 3D</a><a href="#personaliza">Regalos con nombre</a><a href="#litofania">Litofanías</a><a href="#hogar">Hogar</a><a href="#como">Cómo funciona</a></div>
-<a class="btn sm cartb" href="#pedido">Pedido <b id="cartCount">0</b></a>
-</div></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="m4 7 8 4.2L20 7M12 11.2v10"/></symbol>
+<symbol id="i-lib" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path d="M17 13.5v7M13.5 17h7"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="12" rx="2"/><path d="M2.5 8.5h19M12 8.5v12M12 8.5C9 8.5 7 7 7.5 5s3 -1.5 4.5 3.5c1.5-5 4-5.5 4.5-3.5s-1.5 3.5-4.5 3.5"/></symbol>
+<symbol id="i-party" viewBox="0 0 24 24"><path d="M4 20 9 6l9 9z"/><path d="M13 4.5c.5 1 .5 2-.5 3M18 9c1-.6 2-.5 3 0M16 3l.5 1.5M20.5 13.5 22 14"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12.5H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+</svg>
 
 <style>
-.hero{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(40px,5vw,72px)}
-.hero h1{font-size:clamp(34px,4.4vw,54px);font-weight:800;max-width:18ch;margin-bottom:.3em}.htop .lead{margin:0}.htop>div:first-child{flex:1 1 520px}
-.htop{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{background:var(--sf);border:1px solid var(--ln);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
-.tool{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);overflow:clip}
-@media(max-width:900px){.tool{grid-template-columns:1fr}.view{position:relative;top:0;height:400px}}
-.view{position:sticky;top:76px;align-self:start;height:clamp(380px,72vh,680px);background:radial-gradient(120% 90% at 50% 20%,light-dark(#ffffff,#24242e),light-dark(#e9e7e2,#121217));cursor:grab}
+header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid var(--ln);padding-top:env(safe-area-inset-top)}
+header.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(4vw,16px)}
+.logo{font-weight:800;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px;flex:none;letter-spacing:-.02em}
+.logo i{width:28px;height:28px;border-radius:9px;background:repeating-linear-gradient(0deg,#1d7279 0 3px,#7cc6c3 3px 5px);box-shadow:inset 0 0 0 1px rgb(0 0 0/.06)}
+.tabs{display:flex;gap:6px;flex:1;justify-content:center}
+.tabs a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:8px 14px 8px 10px;border-radius:14px;color:var(--mu);transition:background .2s,color .2s}
+.tabs a span{display:grid;line-height:1.15}.tabs a b{font-size:14px;color:var(--ink)}.tabs a small{font-size:12px;font-weight:600}
+.tabs a .bub{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--sf2);color:var(--ac);transition:background .2s,color .2s}
+.tabs a:hover{background:var(--sf2)}
+.tabs a.on{background:var(--sf)}.tabs a.on .bub{background:var(--ac);color:var(--onac)}
+.cartb{position:relative;flex:none}.cartb b{position:absolute;top:-6px;right:-6px;background:#e4572e;color:#fff;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+@media(max-width:1120px){.tabs a small{display:none}}
+@media(max-width:860px){.tabs{display:none}header.top .wrap{justify-content:space-between}}
+.bnav{display:none}
+@media(max-width:860px){
+ .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:40;background:color-mix(in srgb,var(--sf) 94%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;box-shadow:0 10px 30px -10px rgb(0 0 0/.35);padding:6px}
+ .bnav a{display:grid;justify-items:center;gap:2px;text-decoration:none;font-size:11px;font-weight:700;color:var(--mu);padding:6px 0;border-radius:14px;position:relative;min-height:52px}
+ .bnav a.on{color:var(--ac);background:var(--ac2)}
+ .bnav a b{position:absolute;top:2px;right:calc(50% - 22px);background:#e4572e;color:#fff;border-radius:99px;min-width:18px;height:18px;font-size:11px;display:grid;place-items:center;padding:0 5px}
+ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+</style>
+<header class="top"><div class="wrap">
+<a class="logo" href="#inicio"><i></i>Hilvana</a>
+<nav class="tabs" aria-label="Secciones">
+<a href="#crea" data-s="crea"><i class="bub"><svg class="ico"><use href="#i-cube"/></svg></i><span><b>Crea tu modelo</b><small>Laminador online</small></span></a>
+<a href="#biblioteca" data-s="biblioteca"><i class="bub"><svg class="ico"><use href="#i-lib"/></svg></i><span><b>Biblioteca 3D</b><small>MakerWorld y MakerLab</small></span></a>
+<a href="#regalos" data-s="regalos"><i class="bub"><svg class="ico"><use href="#i-gift"/></svg></i><span><b>Regalos</b><small>Nombres y fotos</small></span></a>
+<a href="#eventos" data-s="eventos"><i class="bub"><svg class="ico"><use href="#i-party"/></svg></i><span><b>Eventos y empresas</b><small>Desde 20 unidades</small></span></a>
+</nav>
+<a class="btn sm cartb" href="#pedido"><svg class="ico" style="width:18px;height:18px"><use href="#i-bag"/></svg>Pedido <b id="cartCount">0</b></a>
+</div></header>
+<nav class="bnav" aria-label="Secciones">
+<a href="#crea" data-s="crea"><svg class="ico"><use href="#i-cube"/></svg>Crear</a>
+<a href="#biblioteca" data-s="biblioteca"><svg class="ico"><use href="#i-lib"/></svg>Biblioteca</a>
+<a href="#regalos" data-s="regalos"><svg class="ico"><use href="#i-gift"/></svg>Regalos</a>
+<a href="#eventos" data-s="eventos"><svg class="ico"><use href="#i-party"/></svg>Eventos</a>
+<a href="#pedido" data-s="pedido"><svg class="ico"><use href="#i-bag"/></svg>Pedido<b id="cartCount2">0</b></a>
+</nav>
+
+<style>
+.intro{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(20px,3vw,40px)}
+.intro h1{font-size:clamp(34px,5vw,60px);font-weight:800;max-width:16ch;margin-bottom:.25em}
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.door{position:relative;overflow:hidden;text-decoration:none;padding:18px;min-height:210px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:var(--r);box-shadow:var(--sh);transition:transform .2s,box-shadow .2s;color:#10202a}
+.door:hover{transform:translateY(-3px);box-shadow:0 26px 50px -24px rgb(10 40 45/.45)}
+.door svg.art{position:absolute;right:-8px;top:-6px;width:62%;height:auto;opacity:.95}
+.door h3{font-size:20px;margin:0 0 4px}.door p{margin:0;font-size:14px;color:#2d4048;max-width:22ch}
+.door .go{position:absolute;left:18px;top:18px;width:36px;height:36px;border-radius:12px;background:rgb(255 255 255/.7);display:grid;place-items:center}
+.d1{background:linear-gradient(150deg,#bfe6df,#e9f6f3)}.d2{background:linear-gradient(150deg,#c9d8f6,#eef2fb)}.d3{background:linear-gradient(150deg,#f6d9c6,#fbefe7)}.d4{background:linear-gradient(150deg,#dccff3,#f3eefb)}
+@media(max-width:980px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.door{min-height:150px;padding:14px}.door h3{font-size:16px}.door p{display:none}.door .go{width:30px;height:30px;left:12px;top:12px}.doors{gap:10px}}
+</style>
+<section class="band intro" id="inicio"><div class="wrap">
+<h1>Imprimimos lo que imaginas, capa a capa</h1>
+<p class="lead">Sube tu archivo y laminalo aquí mismo, elige un modelo de la mayor biblioteca 3D o personaliza un regalo. Lo imprimimos y lo tienes en una semana.</p>
+<div class="doors">
+<a class="door d1" href="#crea"><svg class="art" viewBox="0 0 200 160" aria-hidden="true"><path d="M110 20 165 48v60l-55 28-55-28V48z" fill="#2a8a8f"/><path d="M110 20 165 48l-55 28-55-28z" fill="#6cc3bd"/><path d="M110 76v60l55-28V48z" fill="#1d6a70"/><g stroke="#fff" stroke-opacity=".35"><path d="M55 62l55 28 55-28M55 78l55 28 55-28M55 94l55 28 55-28" fill="none"/></g></svg><i class="go"><svg class="ico"><use href="#i-up"/></svg></i><h3>Crea tu modelo</h3><p>Sube STL o 3MF, ajusta el laminado y mira el precio.</p></a>
+<a class="door d2" href="#biblioteca"><svg class="art" viewBox="0 0 200 160" aria-hidden="true"><rect x="70" y="18" width="52" height="52" rx="12" fill="#4b6fd6"/><rect x="130" y="18" width="52" height="52" rx="12" fill="#f0a35e"/><rect x="70" y="78" width="52" height="52" rx="12" fill="#2a8a8f"/><rect x="130" y="78" width="52" height="52" rx="12" fill="#fff" opacity=".85"/><path d="M146 104h20M156 94v20" stroke="#4b6fd6" stroke-width="6" stroke-linecap="round"/></svg><i class="go"><svg class="ico"><use href="#i-lib"/></svg></i><h3>Biblioteca 3D</h3><p>Miles de modelos de MakerWorld, impresos por nosotros.</p></a>
+<a class="door d3" href="#regalos"><svg class="art" viewBox="0 0 200 160" aria-hidden="true"><rect x="62" y="58" width="120" height="84" rx="10" fill="#e8734f"/><rect x="54" y="42" width="136" height="24" rx="8" fill="#f08f6e"/><rect x="114" y="42" width="16" height="100" fill="#ffd37a"/><path d="M122 42c-18 0-30-10-26-20s20-4 26 20c6-24 22-30 26-20s-8 20-26 20" fill="none" stroke="#ffd37a" stroke-width="7"/></svg><i class="go"><svg class="ico"><use href="#i-gift"/></svg></i><h3>Regalos con nombre</h3><p>Llaveros, carteles y lámparas con tu foto.</p></a>
+<a class="door d4" href="#eventos"><svg class="art" viewBox="0 0 200 160" aria-hidden="true"><g transform="rotate(-12 130 80)"><rect x="70" y="40" width="70" height="34" rx="17" fill="#7a5bd0"/><rect x="100" y="84" width="70" height="34" rx="17" fill="#2a8a8f"/><rect x="60" y="96" width="34" height="34" rx="17" fill="#f0a35e"/><circle cx="84" cy="57" r="6" fill="#f3eefb"/><circle cx="114" cy="101" r="6" fill="#f3eefb"/></g><path d="M175 20l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#f0a35e"/></svg><i class="go"><svg class="ico"><use href="#i-party"/></svg></i><h3>Eventos y empresas</h3><p>Detalles de boda, comunión y regalos con tu logo.</p></a>
+</div>
+</div></section>
+
+<style>
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;margin-bottom:24px}
+.sec-h .tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--ac);margin-bottom:10px}
+.tool{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);overflow:clip}
+.view{position:sticky;top:84px;align-self:start;height:clamp(380px,74vh,700px);background:radial-gradient(120% 90% at 50% 18%,light-dark(#ffffff,#26343c),light-dark(#e3e9e7,#111a1f));cursor:grab;touch-action:none}
 .view canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
-.vtop{position:absolute;left:16px;right:16px;top:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:2;pointer-events:none}
-.vtop>*{pointer-events:auto}
-.pill{background:color-mix(in srgb,var(--sf) 88%,transparent);backdrop-filter:blur(8px);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;box-shadow:0 1px 3px rgb(0 0 0/.08)}
+.vtop,.vbot{position:absolute;left:14px;right:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:2;pointer-events:none}.vtop{top:14px}.vbot{bottom:14px}
+.vtop>*,.vbot>*{pointer-events:auto}
+.pill{background:color-mix(in srgb,var(--sf) 92%,transparent);backdrop-filter:blur(8px);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;box-shadow:0 1px 3px rgb(0 0 0/.08)}
 .pill.ok{color:var(--ok)}.pill.bad{color:#d8432a}
-.vbot{position:absolute;left:16px;bottom:16px;right:16px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:flex-end;z-index:2;pointer-events:none}.vbot>*{pointer-events:auto}
-.drag{position:absolute;inset:12px;border:2px dashed var(--ac);border-radius:20px;background:color-mix(in srgb,var(--ac) 10%,transparent);display:none;place-items:center;font-weight:800;font-size:20px;z-index:3}
+.lay{flex:1 1 260px;display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--sf) 92%,transparent);backdrop-filter:blur(8px);border-radius:14px;padding:6px 12px;box-shadow:0 1px 3px rgb(0 0 0/.08)}
+.lay input{min-height:28px;padding:0;border:0;background:transparent;accent-color:var(--ac);width:auto;flex:1}.lay span{font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.drag{position:absolute;inset:12px;border:2px dashed var(--ac);border-radius:18px;background:color-mix(in srgb,var(--ac) 10%,transparent);display:none;place-items:center;font-weight:800;font-size:20px;z-index:3}
 .view.over .drag{display:grid}
 .nogl{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:var(--mu)}
-.side{padding:clamp(18px,2.4vw,28px);border-left:1px solid var(--ln);display:flex;flex-direction:column}
-@media(max-width:900px){.side{border-left:0;border-top:1px solid var(--ln)}}
+.side{padding:clamp(16px,2.2vw,26px);border-left:1px solid var(--ln);display:flex;flex-direction:column}
 .fname{font-weight:800;font-size:17px;overflow-wrap:anywhere}
-.src{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--sf2);color:var(--mu);margin-top:6px}
-.src.sl{background:var(--ac2);color:var(--ac)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.step{display:flex;align-items:center;background:var(--sf2);border-radius:12px;padding:4px}.step button{width:40px;height:40px;border:0;border-radius:9px;background:var(--sf);color:var(--ink);font:800 18px Manrope;cursor:pointer}.step input{border:0;background:transparent;text-align:center;min-height:40px;padding:0;font-weight:800}
-.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
-.sum div{background:var(--sf2);border-radius:14px;padding:10px 12px}.sum b{display:block;font-size:19px;font-weight:800}.sum span{font-size:12px;color:var(--mu);font-weight:600}
-.bd{margin:18px 0 0;border-top:1px solid var(--ln)}
-.bd div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:15px}
-.bd div small{grid-column:1;color:var(--mu);font-size:13px}.bd div b{grid-row:1/3;grid-column:2;align-self:center;font-weight:700;font-variant-numeric:tabular-nums}
+.src{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--sf2);color:var(--mu);margin-top:6px;align-self:flex-start}.src.sl{background:var(--ac2);color:var(--ac)}
+.grp{border-top:1px solid var(--ln);margin-top:18px;padding-top:4px}.grp>.lb:first-child{margin-top:12px;color:var(--ink);font-size:14px;display:flex;align-items:center;gap:8px}
+.range{display:flex;align-items:center;gap:12px}.range input{padding:0;border:0;min-height:32px;background:transparent;accent-color:var(--ac)}.range output{font-weight:800;min-width:56px;text-align:right}
+.step{display:flex;align-items:center;background:var(--sf2);border-radius:12px;padding:4px}.step button{width:40px;height:40px;border:0;border-radius:9px;background:light-dark(#fff,#2f3f49);color:var(--ink);font:800 18px Manrope,system-ui,sans-serif;cursor:pointer}.step input{border:0;background:transparent;text-align:center;min-height:40px;padding:0;font-weight:800}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.sum div{background:var(--sf2);border-radius:14px;padding:10px}.sum b{display:block;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}.sum span{font-size:11.5px;color:var(--mu);font-weight:600}
+.bd{margin:14px 0 0}
+.bd summary{cursor:pointer;font-weight:700;font-size:14px;padding:8px 0;color:var(--ac);list-style:none}.bd summary::-webkit-details-marker{display:none}
+.bd div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.bd div small{grid-column:1;color:var(--mu);font-size:12.5px}.bd div b{grid-row:1/3;grid-column:2;align-self:center;font-weight:700;font-variant-numeric:tabular-nums}
 .bd div.st{font-weight:700}.bd div.dc b{color:var(--ok)}
-.tot{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 14px;gap:12px}.tot span{font-weight:700;color:var(--mu)}.tot b{font-size:clamp(34px,4vw,44px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 12px;gap:12px}.tot span{font-weight:700;color:var(--mu)}.tot b{font-size:clamp(32px,4vw,42px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.mbar{display:none}
+@media(max-width:920px){
+ .tool{grid-template-columns:1fr}.view{position:relative;top:0;height:min(58vh,460px)}
+ .side{border-left:0;border-top:1px solid var(--ln)}
+ .sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mbar{display:flex;position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:35;transform:translateY(20px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--bg);border-radius:18px;padding:10px 10px 10px 18px;box-shadow:0 14px 30px -12px rgb(0 0 0/.5)}
+ .mbar b{font-size:22px}.mbar .btn{background:var(--ac);color:var(--onac)}
+}
+@media(min-width:861px) and (max-width:920px){.mbar{bottom:16px}}
+.mbar.show{opacity:1;transform:none;pointer-events:auto}
 </style>
-<header class="band hero" id="presupuesto"><div class="wrap">
-<div class="htop">
-<div><h1>Sube tu modelo y ten el precio en segundos</h1>
-<p class="lead">Arrastra un archivo STL o 3MF: lo verás en 3D sobre la placa de impresión con el desglose completo de costes. Si exportas el 3MF ya laminado en Bambu Studio, usamos su tiempo y su peso exactos.</p></div>
-<div class="chips"><span>STL · 3MF</span><span>Hasta 256 mm por lado</span><span>PLA · PETG · TPU</span></div>
-</div>
+<section class="band" id="crea" style="padding-top:clamp(24px,3vw,48px)"><div class="wrap">
+<div class="sec-h"><div><span class="tag"><svg class="ico"><use href="#i-cube"/></svg>Crea tu modelo</span><h2>Tu laminador online</h2><p class="lead" style="margin:0">Arrastra un STL o 3MF, ajusta calidad, paredes, relleno y tamaño, y recorre las capas como en Bambu Studio. Si subes un 3MF laminado, usamos su tiempo y peso reales.</p></div></div>
 <div class="card tool">
 <div class="view" id="view">
-<div class="vtop"><button class="btn ac sm" id="pick" type="button">Cargar STL o 3MF</button><span class="pill" id="fit"></span></div>
-<div class="vbot"><span class="pill" id="vdim"></span><span class="pill" id="vtri"></span></div>
+<div class="vtop"><button class="btn ac sm" id="pick" type="button"><svg class="ico" style="width:18px;height:18px"><use href="#i-up"/></svg>Cargar STL o 3MF</button><span class="pill" id="fit"></span><span class="pill" id="vdim"></span></div>
+<div class="vbot"><label class="lay" for="lyr" style="margin:0"><svg class="ico" style="width:18px;height:18px;color:var(--ac)"><use href="#i-layers"/></svg><input id="lyr" type="range" min="0" max="1000" value="1000" aria-label="Vista por capas"><span id="lyrv"></span></label></div>
 <div class="drag">Suelta tu archivo aquí</div>
 <div class="nogl" id="nogl">El visor 3D no se ha podido cargar en este navegador. El presupuesto sigue funcionando.</div>
 <input id="sf" type="file" accept=".stl,.3mf" hidden>
@@ -106,44 +177,91 @@ nav .links{display:flex;gap:22px;overflow-x:auto;font-size:15px;font-weight:600;
 <div class="fname" id="fname">Soporte de móvil (ejemplo)</div>
 <span class="src" id="fsrc">Estimación a partir del modelo</span>
 <p class="note" id="fmsg" style="margin:8px 0 0">Modelo de ejemplo. Arrastra el tuyo sobre el visor.</p>
-<span class="lb">Material</span><div class="seg" id="mat"></div>
-<span class="lb">Color</span><div class="sw" id="col"></div>
+
+<div class="grp"><span class="lb">Material y color</span>
+<div class="seg" id="mat"></div>
+<div class="sw" id="col" style="margin-top:12px"></div></div>
+
+<div class="grp"><span class="lb">Laminado</span>
+<span class="lb">Calidad (altura de capa)</span><div class="seg" id="lh"></div>
+<div class="two"><div><span class="lb">Paredes</span><div class="seg" id="walls"></div></div><div><span class="lb">Soportes</span><div class="seg" id="sup"></div></div></div>
 <span class="lb">Relleno</span><div class="seg" id="inf"></div>
+<span class="lb">Tamaño</span><div class="range"><input id="scl" type="range" min="25" max="300" step="5" value="100" aria-label="Tamaño en porcentaje"><output id="sclv">100 %</output></div>
+</div>
+
+<div class="grp"><span class="lb">Pedido</span>
 <div class="two">
 <div><span class="lb">Unidades</span><div class="step"><button type="button" id="qm" aria-label="Menos">−</button><input id="sq" type="number" min="1" max="500" value="1" aria-label="Unidades"><button type="button" id="qp" aria-label="Más">+</button></div></div>
 <div><span class="lb">Plazo</span><div class="seg" id="urg"></div></div>
-</div>
-<div class="sum"><div><b id="sh">–</b><span>tiempo de impresión</span></div><div><b id="sg">–</b><span>filamento</span></div><div><b id="sm">–</b><span>longitud</span></div></div>
-<div class="bd" id="bd"></div>
+</div></div>
+
+<div class="sum"><div><b id="sh">–</b><span>impresión</span></div><div><b id="sg">–</b><span>filamento</span></div><div><b id="sm">–</b><span>longitud</span></div><div><b id="sl">–</b><span>capas</span></div></div>
+<details class="bd" open><summary>Desglose de costes</summary><section id="bd"></section></details>
 <div class="tot"><span>Total</span><b id="stot">–</b></div>
 <button class="btn ac" id="addS" type="button">Añadir al pedido</button>
 <p class="note" style="margin-top:12px">Precio orientativo; lo confirmamos al revisar el archivo. ¿Sin archivo? Pídelo con una foto y medidas: diseño desde 15 €.</p>
+<div class="mbar"><div><span class="note" style="color:inherit;opacity:.7">Total</span><br><b id="mtot">–</b></div><button class="btn sm" id="addS2" type="button">Añadir</button></div>
 </div>
 </div>
-</div></header>
+</div></section>
 
 <style>
-.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
-.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.libsearch{display:flex;gap:10px;align-items:stretch;padding:10px;border-radius:18px;max-width:760px}
+.libsearch input{border:0;background:transparent;font-size:17px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:18px}
+.cat{display:flex;flex-direction:column;gap:10px;padding:14px;text-decoration:none;border-radius:18px;transition:transform .2s}
+.cat:hover{transform:translateY(-2px)}
+.cat svg{width:100%;height:84px;border-radius:12px}
+.cat b{font-size:15px}.cat small{color:var(--mu);font-size:12.5px;display:flex;align-items:center;gap:4px}
+.labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.lab{display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;text-decoration:none}
+.lab i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;font-style:normal;font-weight:800;font-size:20px;color:#fff}
+.lab b{display:block;font-size:15px}.lab small{color:var(--mu);font-size:12.5px}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:h}
+.howto div{padding:18px}.howto em{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--ac2);color:var(--ac);font-style:normal;font-weight:800;margin-bottom:10px}
+@media(max-width:760px){.howto{grid-template-columns:1fr}}
+.paste{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.paste input{flex:1 1 260px}
+</style>
+<section class="band" id="biblioteca"><div class="wrap">
+<div class="sec-h"><div><span class="tag"><svg class="ico"><use href="#i-lib"/></svg>Biblioteca 3D</span><h2>Elige entre miles de modelos y te lo imprimimos</h2><p class="lead" style="margin:0">Buscamos en MakerWorld, la biblioteca de Bambu Lab. Descarga el modelo que te guste y súbelo al laminador, o pégamos el enlace y te lo presupuestamos.</p></div></div>
+<form class="card libsearch" id="libf" role="search"><svg class="ico" style="align-self:center;margin-left:6px;color:var(--mu)"><use href="#i-search"/></svg><input id="libq" placeholder="Busca: maceta, organizador, soporte para cascos…" aria-label="Buscar modelos en MakerWorld"><button class="btn ac" type="submit">Buscar</button></form>
+<div class="cats" id="cats"></div>
+
+<h3 style="margin-top:40px;font-size:22px">Diseña el tuyo con MakerLab</h3>
+<p class="note" style="margin-top:-4px">Herramientas gratuitas de Bambu Lab para crear modelos sin saber diseñar. Exporta el archivo y súbelo a nuestro laminador.</p>
+<div class="labs" id="labs"></div>
+
+<h3 style="margin-top:40px;font-size:22px">Cómo pedir un modelo de la biblioteca</h3>
+<div class="howto">
+<div class="card"><em>1</em><b>Elige y descarga</b><p class="note" style="margin:6px 0 0">En MakerWorld pulsa «Download» y guarda el 3MF o el STL. Necesitas una cuenta gratuita de MakerWorld.</p></div>
+<div class="card"><em>2</em><b>Súbelo al laminador</b><p class="note" style="margin:6px 0 0">Arrástralo en «Crea tu modelo»: verás el precio, las capas y el tamaño al momento.</p></div>
+<div class="card"><em>3</em><b>Lo imprimimos</b><p class="note" style="margin:6px 0 0">Te lo enviamos o entregamos en una semana. ¿Prefieres no descargar nada? Pega el enlace aquí abajo.</p></div>
+</div>
+<form class="paste" id="mwf"><input id="mwu" type="url" inputmode="url" placeholder="Pega el enlace del modelo (https://makerworld.com/…)" aria-label="Enlace del modelo de MakerWorld"><button class="btn" type="submit">Pedir presupuesto</button></form>
+<p class="note" id="mwmsg" style="margin-top:8px">Comprobamos la licencia de cada modelo: solo imprimimos los que permiten uso comercial o con licencia del autor. Si uno no se puede, te proponemos una alternativa.</p>
+</div></section>
+
+<style>
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
 @media(max-width:860px){.grid2{grid-template-columns:1fr}}
-.stage{display:grid;place-items:center;min-height:340px;padding:24px;background:radial-gradient(100% 80% at 50% 30%,var(--sf),var(--sf2))}
+.stage{display:grid;place-items:center;min-height:300px;padding:20px;background:radial-gradient(100% 80% at 50% 30%,var(--sf),var(--sf2))}
 .stage svg{width:100%;max-width:540px;height:auto}
 .prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.prods button{text-align:left;background:var(--sf2);border:2px solid transparent;border-radius:14px;padding:10px 14px;cursor:pointer;font:700 15px Manrope;color:var(--ink);min-height:56px}
+.prods button{text-align:left;background:var(--sf2);border:2px solid transparent;border-radius:14px;padding:10px 14px;cursor:pointer;font:700 15px Manrope,system-ui,sans-serif;color:var(--ink);min-height:56px}
 .prods button small{display:block;font-weight:500;color:var(--mu);font-size:13px}
 .prods button[aria-pressed=true]{border-color:var(--ac);background:var(--ac2)}
-.pp{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px;flex-wrap:wrap}.pp b{font-size:36px;font-weight:800;letter-spacing:-.03em}
+.pp{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px;flex-wrap:wrap}.pp b{font-size:34px;font-weight:800;letter-spacing:-.03em}
 </style>
-<section class="band" id="personaliza"><div class="wrap">
-<div class="sec-h"><div><h2>Regalos con su nombre</h2><p class="lead">Escribe el texto, elige colores y míralo antes de pedirlo. Lo imprimimos en relieve, tal cual lo ves.</p></div></div>
+<section class="band" id="regalos"><div class="wrap">
+<div class="sec-h"><div><span class="tag"><svg class="ico"><use href="#i-gift"/></svg>Regalos</span><h2>Con su nombre, en sus colores</h2><p class="lead" style="margin:0">Escribe el texto, elige colores y míralo antes de pedirlo.</p></div></div>
 <div class="grid2">
 <div class="card stage"><svg id="pv" viewBox="0 0 520 320" role="img" aria-label="Vista previa del objeto personalizado"></svg></div>
-<div class="card" style="padding:clamp(18px,2.4vw,28px)">
+<div class="card" style="padding:clamp(16px,2.2vw,26px)">
 <span class="lb" style="margin-top:0">Objeto</span><div class="prods" id="prods"></div>
 <label for="txt">Texto (máx. 14 caracteres)</label><input id="txt" maxlength="14" value="Lucía">
 <div class="two">
 <div><label for="font">Letra</label><select id="font"><option value="Manrope">Moderna</option><option value="Pacifico">Manuscrita</option><option value="Fredoka">Redondeada</option></select></div>
-<div><label for="qty">Unidades</label><input id="qty" type="number" min="1" max="99" value="1"></div>
+<div><label for="qty">Unidades</label><input id="qty" type="number" min="1" max="99" value="1" inputmode="numeric"></div>
 </div>
 <div class="two"><div><span class="lb">Base</span><div class="sw" id="sw1"></div></div><div><span class="lb">Texto</span><div class="sw" id="sw2"></div></div></div>
 <div class="pp"><div><b id="pPrice"></b><div class="note" id="pNote"></div></div><button class="btn ac" id="addP" type="button">Añadir al pedido</button></div>
@@ -152,19 +270,19 @@ nav .links{display:flex;gap:22px;overflow-x:auto;font-size:15px;font-weight:600;
 </div></section>
 
 <style>
-#litofania{background:linear-gradient(160deg,#0f2a30,#122033);color:#f1f0ec}
-#litofania .lead,#litofania .note{color:#a6a3b3}
+#litofania{background:linear-gradient(160deg,#0f2a30,#122033);color:#eef3f2}
+#litofania .lead,#litofania .note{color:#a6b8bd}
 #litofania .card{background:rgb(255 255 255/.05);box-shadow:none}
 #litofania canvas{width:100%;max-width:480px;border-radius:12px;display:block;margin:auto;box-shadow:0 0 80px rgb(255 170 80/.35)}
-#litofania select{background:#0d1f24;color:#f1f0ec;border-color:#33333f}#litofania .lb,#litofania label{color:#a6a3b3}
-#litofania .seg{background:#0d1f24}#litofania .seg button[aria-pressed=true]{background:#24414a;color:#fff}
-.drop{display:block;border:1.5px dashed #4a4a58;border-radius:16px;padding:20px;text-align:center;cursor:pointer;font-weight:700}
+#litofania select{background:#0d1f24;color:#eef3f2;border-color:#2c4148}#litofania .lb,#litofania label{color:#a6b8bd}
+#litofania .seg{background:#0d1f24}#litofania .seg button{color:#a6b8bd}#litofania .seg button[aria-pressed=true]{background:#24414a;color:#fff}
+.drop{display:block;border:1.5px dashed #47616a;border-radius:16px;padding:18px;text-align:center;cursor:pointer;font-weight:700}
 </style>
 <section class="band" id="litofania"><div class="wrap grid2">
-<div class="card" style="padding:24px"><canvas id="lc" width="480" height="330" aria-label="Vista previa de la litofanía"></canvas></div>
+<div class="card" style="padding:18px"><canvas id="lc" width="480" height="330" aria-label="Vista previa de la litofanía"></canvas></div>
 <div>
 <h2>Tu foto, en relieve y con luz</h2>
-<p class="lead">Una lámina impresa con distintos grosores: apagada es un relieve blanco; encendida aparece la foto con todo detalle. Con base LED cálida por USB.</p>
+<p class="lead">Una lámina impresa con distintos grosores: apagada es un relieve blanco; encendida aparece la foto. Con base LED cálida por USB.</p>
 <label for="lf" class="drop" id="ldrop">Sube una foto o arrástrala aquí<br><span class="note" style="font-weight:500">Se procesa en tu navegador; no se sube a ningún sitio.</span></label>
 <input id="lf" type="file" accept="image/*" hidden>
 <div class="two">
@@ -178,33 +296,62 @@ nav .links{display:flex;gap:22px;overflow-x:auto;font-size:15px;font-weight:600;
 </div></section>
 
 <style>
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
 .cards .card{padding:12px;display:flex;flex-direction:column;gap:4px}
-.cards svg{width:100%;height:170px;background:var(--sf2);border-radius:16px;margin-bottom:8px}
+.cards svg{width:100%;height:160px;background:var(--sf2);border-radius:16px;margin-bottom:8px}
 .cards .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding:4px 4px 2px}
 .cards h3,.cards .note{padding-inline:4px;margin:0}.cards b{font-size:22px;font-weight:800}
+@media(max-width:520px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cards svg{height:110px}.cards h3{font-size:15px}.cards .note{display:none}.cards b{font-size:18px}}
 </style>
-<section class="band" id="hogar" style="padding-top:0"><div class="wrap">
-<div class="sec-h" style="margin-top:clamp(48px,7vw,104px)"><div><h2>Para casa</h2><p class="lead">Diseño propio para entrada, salón, escritorio y plantas. Cualquier pieza admite nombre o iniciales.</p></div></div>
+<section class="band" id="hogar"><div class="wrap">
+<div class="sec-h"><div><h2>Para casa</h2><p class="lead" style="margin:0">Diseño propio para entrada, salón, escritorio y plantas. Cualquier pieza admite nombre o iniciales.</p></div></div>
 <div class="cards" id="cards"></div>
 </div></section>
 
 <style>
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
-.steps .card{padding:22px}.steps i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--ac2);color:var(--ac);font-style:normal;font-weight:800;margin-bottom:14px}
+#eventos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:860px){#eventos .wrap{grid-template-columns:1fr}}
+.uses{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.uses span{background:var(--sf);border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px;box-shadow:var(--sh)}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
+.tiers div{background:var(--sf2);border-radius:12px;padding:8px;text-align:center;font-size:12px;color:var(--mu);font-weight:600;border:2px solid transparent}
+.tiers div b{display:block;font-size:16px;color:var(--ink)}.tiers div.on{border-color:var(--ac);background:var(--ac2)}
+.ev .big{font-size:clamp(34px,4vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1}
+</style>
+<section class="band" id="eventos"><div class="wrap">
+<div>
+<span class="tag" style="display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--ac);margin-bottom:10px"><svg class="ico"><use href="#i-party"/></svg>Eventos y empresas</span>
+<h2>Detalles para 20, 100 o 500 invitados</h2>
+<p class="lead">Llaveros con nombres y fecha, marcasitios, imanes y regalos con el logo de tu empresa. Cuantas más unidades, menor precio por unidad.</p>
+<div class="uses"><span>Bodas</span><span>Comuniones</span><span>Bautizos</span><span>Cumpleaños</span><span>Empresas y ferias</span><span>Equipos y clubes</span></div>
+<p class="note">Con tu logo solo si es tuyo o tienes permiso para usarlo. Te enviamos una muestra en foto antes de producir.</p>
+</div>
+<div class="card ev" style="padding:clamp(16px,2.2vw,26px)">
+<label for="evp" style="margin-top:0">Detalle</label>
+<select id="evp"><option value="llavero">Llavero con nombre o fecha</option><option value="marca">Marcasitios con nombre</option><option value="iman">Imán con iniciales y fecha</option><option value="logo">Llavero con logo de empresa</option></select>
+<span class="lb">Unidades</span><div class="range"><input id="evq" type="range" min="20" max="500" step="10" value="60" aria-label="Unidades"><output id="evqv">60</output></div>
+<span class="lb">Personalización</span><div class="seg" id="evn"></div>
+<div class="tiers" id="tiers"></div>
+<div class="pp" style="align-items:flex-end"><div><div class="note">Total</div><div class="big" id="evt"></div><div class="note" id="evu"></div></div><button class="btn ac" id="addE" type="button">Añadir al pedido</button></div>
+<p class="note" style="margin:12px 0 0" id="evd"></p>
+</div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.steps .card{padding:20px}.steps i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--ac2);color:var(--ac);font-style:normal;font-weight:800;margin-bottom:12px}
 </style>
 <section class="band" id="como" style="padding-top:0"><div class="wrap">
 <h2>Del archivo a tus manos en una semana</h2>
 <div class="steps">
 <div class="card"><i>1</i><h3>Configura o sube tu archivo</h3><p class="note">Ves el diseño y el precio al momento, sin registrarte.</p></div>
-<div class="card"><i>2</i><h3>Envía el pedido</h3><p class="note">Se prepara un mensaje de WhatsApp o email con todo. Respondemos el mismo día.</p></div>
+<div class="card"><i>2</i><h3>Envía el pedido</h3><p class="note">Se prepara un mensaje con todo. Respondemos el mismo día.</p></div>
 <div class="card"><i>3</i><h3>Aprueba la muestra</h3><p class="note">Foto o vista previa antes de imprimir. Al aprobarla te enviamos un enlace de pago seguro (tarjeta) o pagas por transferencia.</p></div>
-<div class="card"><i>4</i><h3>Recoge o recibe</h3><p class="note">Lo tienes en una semana: en mano en nuestra zona o por mensajería con seguimiento a toda la península.</p></div>
+<div class="card"><i>4</i><h3>Recoge o recibe</h3><p class="note">En una semana: en mano en nuestra zona o por mensajería con seguimiento a toda la península.</p></div>
 </div>
 </div></section>
 
 <style>
-#pedido .card{padding:clamp(18px,2.4vw,28px)}
+#pedido .card{padding:clamp(16px,2.2vw,26px)}
 .cart{list-style:none;padding:0;margin:0 0 12px}
 .cart li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln);align-items:center}
 .cart li>span:last-child{display:flex;gap:10px;align-items:center;flex:none}
@@ -212,13 +359,14 @@ nav .links{display:flex;gap:22px;overflow-x:auto;font-size:15px;font-weight:600;
 textarea{min-height:96px}
 #msg{white-space:pre-wrap;background:var(--sf2);border-radius:14px;padding:14px;font-size:14px}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:520px){.cart li{flex-direction:column;align-items:flex-start}}
 </style>
 <section class="band" id="pedido" style="padding-top:0"><div class="wrap grid2">
 <div class="card">
 <h2 style="font-size:32px">Tu pedido</h2>
 <ul class="cart" id="cart"></ul>
-<div class="ctot"><span class="note">Total orientativo</span><b id="tot">0 €</b></div>
 <div id="shipline" class="ctot" hidden style="margin-top:6px"><span class="note">Envío</span><span id="shipv" style="font-weight:700"></span></div>
+<div class="ctot"><span class="note">Total orientativo</span><b id="tot">0 €</b></div>
 <p class="note" id="shipnote"></p>
 </div>
 <form class="card" id="of">
@@ -237,7 +385,7 @@ textarea{min-height:96px}
 <p style="margin:18px 0 8px"><b>Mensaje listo.</b> Envíalo por email (o cópialo) y respondemos el mismo día.</p>
 <div id="msg"></div>
 <div class="acts"><a class="btn" id="wa" href="#">Abrir WhatsApp</a><a class="btn gh" id="em" href="#">Abrir email</a><button type="button" class="btn gh" id="cp">Copiar</button></div>
-<p class="note" style="margin-top:10px" id="contactline">Email: uzumyha@gmail.com</p>
+<p class="note" style="margin-top:10px">Email: uzumyha@gmail.com</p>
 </div>
 </form>
 </div></section>
@@ -248,25 +396,25 @@ textarea{min-height:96px}
 </style>
 <section class="band faq" style="padding-top:0"><div class="wrap" style="max-width:860px">
 <h2>Preguntas frecuentes</h2>
-<details><summary>¿Cómo se calcula el precio?</summary><p>Material a 24 €/kg, tiempo de impresora, preparación del archivo y un margen por impresiones fallidas; sobre ese coste se suma un 20 % de servicio del taller y el IVA. Lo ves todo desglosado en el presupuesto.</p></details>
-<details><summary>¿Qué archivo os mando?</summary><p>STL o 3MF. Si usas Bambu Studio, exporta el proyecto laminado (3MF con la placa laminada) y usaremos su tiempo y su peso exactos.</p></details>
+<details><summary>¿Cómo se calcula el precio?</summary><p>Material a 24 €/kg, tiempo de impresora a 2 €/h, preparación del archivo y un margen por impresiones fallidas; sobre ese coste se suma un 20 % de servicio del taller y el IVA. Lo ves todo desglosado en el laminador.</p></details>
+<details><summary>¿Qué archivo os mando?</summary><p>STL o 3MF. Si usas Bambu Studio, exporta el proyecto laminado (3MF con la placa laminada) y usaremos su tiempo y su peso.</p></details>
+<details><summary>¿Podéis imprimir cualquier modelo de MakerWorld?</summary><p>Los que su autor permite usar comercialmente, o con su licencia comercial. Muchos modelos son solo para uso personal: en ese caso te avisamos y te proponemos uno parecido.</p></details>
 <details><summary>¿Cuánto tarda?</summary><p>Una semana desde que apruebas la vista previa, con entrega en mano o envío incluido en ese plazo. Si lo necesitas antes, elige el plazo urgente (2–3 días, +30 %).</p></details>
-<details><summary>¿Cómo pago?</summary><p>No se paga nada al hacer el pedido. Cuando apruebas la vista previa te enviamos un enlace de pago seguro con tarjeta, o los datos para transferencia. Imprimimos en cuanto recibimos el pago.</p></details>
-<details><summary>¿Cómo se envía?</summary><p>En nuestra zona, entrega en mano sin coste. A domicilio enviamos pedidos desde 15 € por mensajería con seguimiento a la península: 5,90 €, y gratis desde 35 €. Para pedidos más pequeños fuera de nuestra zona, pídelo por Wallapop con envío desde 2,39 €. Baleares y Canarias, consúltanos.</p></details>
+<details><summary>¿Cómo pago?</summary><p>No se paga nada al hacer el pedido. Cuando apruebas la vista previa te enviamos un enlace de pago seguro con tarjeta, o los datos para transferencia.</p></details>
+<details><summary>¿Cómo se envía?</summary><p>En nuestra zona, entrega en mano sin coste. A domicilio enviamos pedidos desde 15 € por mensajería con seguimiento a la península: 5,90 €, y gratis desde 35 €. Para pedidos más pequeños fuera de nuestra zona, pídelo por Wallapop con envío desde 2,39 €.</p></details>
 <details><summary>¿Qué material usáis y cómo se cuida?</summary><p>PLA para decoración y regalos, PETG para exterior o piezas que sufren, TPU para piezas flexibles. Evita el sol directo y las fuentes de calor; no apto para lavavajillas ni para contacto con alimentos.</p></details>
 <details><summary>¿Son juguetes?</summary><p>No. Son artículos decorativos con piezas pequeñas: mantener fuera del alcance de menores de 3 años.</p></details>
-<details><summary>¿Puedo devolver un producto personalizado?</summary><p>Los productos hechos según tus indicaciones no admiten desistimiento, pero si llega con un defecto lo reponemos sin coste. Por eso te enseñamos la vista previa antes de imprimir.</p></details>
-<details><summary>¿Imprimís cualquier archivo?</summary><p>Archivos que tengas derecho a usar. No imprimimos logotipos, personajes ni marcas sin licencia, ni piezas que sirvan como armas.</p></details>
+<details><summary>¿Puedo devolver un producto personalizado?</summary><p>Los productos hechos según tus indicaciones no admiten desistimiento, pero si llega con un defecto lo reponemos sin coste.</p></details>
 </div></section>
 
 <style>
-footer{background:var(--ink);color:var(--bg)}footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer{background:#0f2a30;color:#e4efee}footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer a{margin-right:16px}footer .note{color:inherit;opacity:.7}
 </style>
-<footer class="band" style="padding-block:48px"><div class="wrap">
-<div><b style="font-size:20px">Hilvana · taller de impresión 3D</b><br>Regalos personalizados y piezas a medida.<br>Email: uzumyha@gmail.com</div>
+<footer class="band" style="padding-block:44px"><div class="wrap">
+<div><b style="font-size:20px">Hilvana · taller de impresión 3D</b><br>Regalos personalizados, piezas a medida y detalles para eventos.<br>Email: uzumyha@gmail.com</div>
 <div><a href="#aviso">Aviso legal</a><a href="#aviso">Privacidad</a><a href="#aviso">Envíos y devoluciones</a>
-<p id="aviso" class="note" style="margin-top:10px">Titular, NIF y domicilio del vendedor: completar antes de publicar. Nombre, teléfono y email de esta página son de ejemplo.</p></div>
+<p id="aviso" class="note" style="margin-top:10px">Titular, NIF y domicilio del vendedor: completar antes de publicar. MakerWorld y MakerLab son servicios de Bambu Lab; Hilvana no está afiliada a Bambu Lab.</p></div>
 </div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -321,74 +469,95 @@ function parse3MF(buf){
  if(out.length<9)throw new Error('sin triángulos');
  return{pos:new Float32Array(out),sl}}
 
-/* ===== Visor 3D ===== */
+
+
+/* ===== Visor 3D con vista por capas ===== */
 const view=$('#view');let V=null;
 function initViewer(){
  if(!window.THREE){$('#nogl').style.display='grid';return}
  try{
- const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));view.prepend(r.domElement);
+ const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.localClippingEnabled=true;view.prepend(r.domElement);
  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,1,5000);
  sc.add(new THREE.HemisphereLight(0xffffff,0x8a8590,.9));const dl=new THREE.DirectionalLight(0xffffff,.85);dl.position.set(200,400,250);sc.add(dl);
- const dl2=new THREE.DirectionalLight(0xffd9cc,.35);dl2.position.set(-300,150,-200);sc.add(dl2);
- const plate=new THREE.Mesh(new THREE.BoxGeometry(256,3,256),new THREE.MeshStandardMaterial({color:0x2b2b33,roughness:.85}));plate.position.y=-1.6;sc.add(plate);
- const grid=new THREE.GridHelper(256,16,0x55555f,0x3a3a44);grid.position.y=.05;sc.add(grid);
- const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.autoRotate=!matchMedia('(prefers-reduced-motion: reduce)').matches;ctl.autoRotateSpeed=1.2;
+ const dl2=new THREE.DirectionalLight(0xd9f0ee,.35);dl2.position.set(-300,150,-200);sc.add(dl2);
+ const plate=new THREE.Mesh(new THREE.BoxGeometry(256,3,256),new THREE.MeshStandardMaterial({color:0x26333a,roughness:.85}));plate.position.y=-1.6;sc.add(plate);
+ const grid=new THREE.GridHelper(256,16,0x4f6770,0x384a52);grid.position.y=.05;sc.add(grid);
+ const clip=new THREE.Plane(new THREE.Vector3(0,-1,0),1e4);
+ const mat=new THREE.MeshStandardMaterial({color:0xff5a3c,roughness:.5,metalness:.05,side:THREE.FrontSide,clippingPlanes:[clip]});
+ const back=new THREE.MeshBasicMaterial({color:0x7a2a1c,side:THREE.BackSide,clippingPlanes:[clip]});
+ const cut=new THREE.Mesh(new THREE.PlaneGeometry(256,256),new THREE.MeshBasicMaterial({color:0x5cc3c4,transparent:true,opacity:.12,side:THREE.DoubleSide,depthWrite:false}));cut.rotation.x=-Math.PI/2;cut.visible=false;sc.add(cut);
+ const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.autoRotate=!matchMedia('(prefers-reduced-motion: reduce)').matches;ctl.autoRotateSpeed=1.1;
  ctl.addEventListener('start',()=>ctl.autoRotate=false);
- const mat=new THREE.MeshStandardMaterial({color:0xff5a3c,roughness:.5,metalness:.05,side:THREE.DoubleSide});
- let mesh=null;
+ let grp=null,hgt=1;
  const size=()=>{const w=view.clientWidth,h=view.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
  const ro=new ResizeObserver(size);ro.observe(view);size();
  (function loop(){requestAnimationFrame(loop);ctl.update();r.render(sc,cam)})();
- V={set(pos){if(mesh){sc.remove(mesh);mesh.geometry.dispose()}
+ V={set(pos){if(grp){sc.remove(grp);grp.children[0].geometry.dispose()}
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
    g.rotateX(-Math.PI/2);g.computeBoundingBox();const b=g.boundingBox,c=new THREE.Vector3();b.getCenter(c);g.translate(-c.x,-b.min.y,-c.z);g.computeVertexNormals();
-   mesh=new THREE.Mesh(g,mat);sc.add(mesh);g.computeBoundingSphere();
-   const R=Math.max(g.boundingSphere.radius,40),D=R/Math.sin(THREE.MathUtils.degToRad(17.5))*1.25/Math.min(1,cam.aspect),dir=new THREE.Vector3(1,.75,1.25).normalize();cam.position.copy(dir.multiplyScalar(D));ctl.target.set(0,(b.max.y-b.min.y)/2,0);ctl.update()},
-  color(h){mat.color.set(h)}};
+   hgt=b.max.y-b.min.y;grp=new THREE.Group();grp.add(new THREE.Mesh(g,mat),new THREE.Mesh(g,back));sc.add(grp);g.computeBoundingSphere();
+   const R=Math.max(g.boundingSphere.radius,40),D=R/Math.sin(THREE.MathUtils.degToRad(17.5))*1.25/Math.min(1,cam.aspect),dir=new THREE.Vector3(1,.75,1.25).normalize();
+   cam.position.copy(dir.multiplyScalar(D));ctl.target.set(0,hgt/2,0);ctl.update()},
+  scale(s){if(grp)grp.scale.setScalar(s)},
+  color(h){mat.color.set(h);back.color.set(h).multiplyScalar(.45)},
+  layer(f,s){const y=hgt*s*f;clip.constant=f>=1?1e4:y;cut.visible=f<1;cut.position.y=y}};
  }catch(e){$('#nogl').style.display='grid'}
 }
 
-/* ===== Presupuesto ===== */
-const MATS={PLA:{d:1.24,n:'PLA',f:1},PETG:{d:1.27,n:'PETG',f:1},TPU:{d:1.21,n:'TPU',f:.45}};
+/* ===== Laminador y presupuesto ===== */
+const MATS={PLA:{d:1.24,n:'PLA',f:1},PETG:{d:1.27,n:'PETG',f:.85},TPU:{d:1.21,n:'TPU',f:.45}};
 const COLS=[['Coral','#ff5a3c'],['Blanco','#f2efe9'],['Negro','#24232a'],['Gris','#8d8c94'],['Azul','#2f5bff'],['Verde','#2f9e6a'],['Amarillo','#f5c542'],['Rosa','#ff9ec4']];
-let Q={mat:'PLA',inf:.25,urg:false,col:0,part:null};
+const DEF={mat:'PLA',inf:.25,lh:.2,walls:2,sup:false,scale:1};
+let Q={...DEF,urg:false,col:0,part:null};
 seg($('#mat'),[['PLA','PLA'],['PETG','PETG'],['TPU','TPU']],'PLA',v=>{Q.mat=v;quote()});
+seg($('#lh'),[['0.12','Fina<small>0,12 mm</small>'],['0.2','Estándar<small>0,20 mm</small>'],['0.28','Rápida<small>0,28 mm</small>']],'0.2',v=>{Q.lh=+v;quote()});
+seg($('#walls'),[['2','2'],['3','3'],['4','4']],'2',v=>{Q.walls=+v;quote()});
+seg($('#sup'),[['0','No'],['1','Sí']],'0',v=>{Q.sup=v==='1';quote()});
 seg($('#inf'),[['0.15','15 %'],['0.25','25 %'],['0.5','50 %'],['1','100 %']],'0.25',v=>{Q.inf=+v;quote()});
 seg($('#urg'),[['n','1 semana'],['u','2–3 días']],'n',v=>{Q.urg=v==='u';quote()});
 $('#col').innerHTML=COLS.map((c,i)=>`<button type="button" title="${c[0]}" aria-label="${c[0]}" aria-pressed="${i===0}" data-i="${i}" style="background:${c[1]}"></button>`).join('');
 $('#col').onclick=e=>{const b=e.target.closest('button');if(!b)return;Q.col=+b.dataset.i;$('#col').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));V&&V.color(COLS[Q.col][1])};
+$('#scl').oninput=e=>{Q.scale=+e.target.value/100;$('#sclv').textContent=e.target.value+' %';V&&V.scale(Q.scale);layer();quote()};
 const qty=()=>Math.min(500,Math.max(1,Math.round(+$('#sq').value||1)));
 $('#qm').onclick=()=>{$('#sq').value=qty()-1||1;quote()};$('#qp').onclick=()=>{$('#sq').value=qty()+1;quote()};$('#sq').oninput=quote;
 const fmtH=h=>{const m=Math.round(h*60);return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min'};
+function est(p,o){const s=o.scale,vol=p.vol*s**3,area=p.area*s*s,M=MATS[o.mat],t=o.walls*.042+.04;
+ const shell=Math.min(vol,area*t),core=Math.max(0,vol-shell);let g=(shell+core*o.inf)*M.d*1.08*(o.sup?1.12:1);
+ const h=.15+g/(20*M.f*Math.pow(o.lh/.2,.8))*(o.sup?1.1:1);return{g,h}}
+function layer(){const p=Q.part;if(!p)return;const f=+$('#lyr').value/1000,H=p.dim[2]*Q.scale,n=Math.max(1,Math.ceil(H/Q.lh)),k=Math.max(1,Math.round(f*n));
+ $('#lyrv').textContent=f>=1?`${n} capas`:`Capa ${k} / ${n} · ${(k*Q.lh).toFixed(1).replace('.',',')} mm`;V&&V.layer(f,Q.scale)}
+$('#lyr').oninput=layer;
 function quote(){
  const p=Q.part;if(!p)return;const M=MATS[Q.mat],q=qty();
- let g,h,slicer=false;
- if(p.sl&&Q.mat==='PLA'&&Q.inf===.25){g=p.sl.g;h=p.sl.h;slicer=true}
- else{const shell=Math.min(p.vol,p.area*.12),core=Math.max(0,p.vol-shell);g=(shell+core*Q.inf)*M.d*1.08;h=.15+g/(20*M.f)}
- const len=g/M.d/(Math.PI*.0875*.0875)/100;
+ let {g,h}=est(p,Q),slicer=false;
+ if(p.sl){const base=est(p,DEF);g=p.sl.g*g/base.g;h=p.sl.h*h/base.h;slicer=true}
+ const len=g/M.d/(Math.PI*.0875*.0875)/100,H=p.dim[2]*Q.scale;
  const cMat=g/1000*T.kg*q,cMaq=h*T.hora*q,cFal=(cMat+cMaq)*T.fallos,coste=cMat+cMaq+T.prep+cFal;
  const urg=Q.urg?coste*T.urgente:0,dto=q>=10?-(coste+urg)*T.dto10:0,base=coste+urg+dto;
  const serv=base*T.servicio,sinIva=Math.max(T.minimo/(1+T.iva),base+serv),iva=sinIva*T.iva,tot=sinIva+iva,ajuste=sinIva-(base+serv);
- const L=[['Material',`${Math.round(g*q)} g × ${T.kg} €/kg (${M.n})`,cMat],['Tiempo de impresora',`${fmtH(h*q)} × ${T.hora} €/h (energía y desgaste)`,cMaq],['Preparación y laminado','por pedido',T.prep],['Margen de fallos',`${T.fallos*100} % de material y tiempo`,cFal]];
+ const L=[['Material',`${Math.round(g*q)} g × ${T.kg} €/kg (${M.n})`,cMat],['Tiempo de impresora',`${fmtH(h*q)} × ${T.hora} €/h`,cMaq],['Preparación y laminado','por pedido',T.prep],['Margen de fallos',`${T.fallos*100} % de material y tiempo`,cFal]];
  if(urg)L.push(['Urgente 2–3 días',`+${T.urgente*100} %`,urg]);
  if(dto)L.push(['Descuento por volumen',`−${T.dto10*100} % desde 10 unidades`,dto,'dc']);
  L.push(['Coste de impresión','',base,'st'],['Servicio del taller',`${T.servicio*100} % sobre el coste`,serv]);
  if(ajuste>.005)L.push(['Ajuste a pedido mínimo',`mínimo ${eur0(T.minimo)}`,ajuste]);
  L.push(['IVA',`${Math.round(T.iva*100)} %`,iva]);
  $('#bd').innerHTML=L.map(l=>`<div class="${l[3]||''}"><span>${l[0]}</span>${l[1]?`<small>${l[1]}</small>`:''}<b>${eur(l[2])}</b></div>`).join('');
- $('#stot').textContent=eur(tot);$('#sh').textContent=fmtH(h*q);$('#sg').textContent=Math.round(g*q)+' g';$('#sm').textContent=(len*q).toFixed(1).replace('.',',')+' m';
- const src=$('#fsrc');src.textContent=slicer?'Tiempo y peso del laminador (Bambu Studio)':'Estimación a partir del modelo';src.classList.toggle('sl',slicer);
- Q.tot=Math.round(tot*100)/100;
+ $('#stot').textContent=$('#mtot').textContent=eur(tot);$('#sh').textContent=fmtH(h*q);$('#sg').textContent=Math.round(g*q)+' g';$('#sm').textContent=(len*q).toFixed(1).replace('.',',')+' m';$('#sl').textContent=Math.ceil(H/Q.lh);
+ const def=Q.mat===DEF.mat&&Q.inf===DEF.inf&&Q.lh===DEF.lh&&Q.walls===DEF.walls&&!Q.sup&&Q.scale===1;
+ const src=$('#fsrc');src.textContent=slicer?(def?'Tiempo y peso exactos de Bambu Studio':'Basado en tu laminado de Bambu Studio'):'Estimación a partir del modelo';src.classList.toggle('sl',slicer);
+ const d=p.dim.map(v=>v*Q.scale),fits=d.every(v=>v<=256);$('#vdim').textContent=d.map(v=>Math.round(v)).join(' × ')+' mm';
+ const f=$('#fit');f.textContent=fits?'Cabe en la placa':'Más grande que la placa: se imprime en partes';f.className='pill '+(fits?'ok':'bad');
+ Q.tot=Math.round(tot*100)/100;layer();
 }
+function fixWinding(pos){let v=0;for(let i=0;i<pos.length;i+=9){const a=pos[i],b=pos[i+1],c=pos[i+2],d=pos[i+3],e=pos[i+4],f=pos[i+5],g=pos[i+6],h=pos[i+7],k=pos[i+8];v+=a*(e*k-f*h)-b*(d*k-f*g)+c*(d*h-e*g)}
+ if(v<0)for(let i=0;i<pos.length;i+=9)for(let j=0;j<3;j++){const t=pos[i+3+j];pos[i+3+j]=pos[i+6+j];pos[i+6+j]=t}return pos}
 function setPart(name,pos,sl,msg){
- const a=analyse(pos);Q.part={...a,sl,name};
- $('#fname').textContent=name;$('#fmsg').textContent=msg;
- $('#vdim').textContent=a.dim.map(v=>Math.round(v)).join(' × ')+' mm';$('#vtri').textContent=a.tris.toLocaleString('es-ES')+' triángulos';
- const fits=a.dim.every(v=>v<=256),f=$('#fit');f.textContent=fits?'Cabe en la placa':'Más grande que la placa: se imprime en partes';f.className='pill '+(fits?'ok':'bad');
- V&&V.set(pos);quote()}
+ pos=fixWinding(pos);const a=analyse(pos);Q.part={...a,sl,name};
+ $('#fname').textContent=name;$('#fmsg').textContent=msg;$('#lyr').value=1000;
+ V&&V.set(pos);V&&V.scale(Q.scale);V&&V.color(COLS[Q.col][1]);quote()}
 function loadFile(f){if(!f)return;const ext=f.name.split('.').pop().toLowerCase();$('#fmsg').textContent='Leyendo '+f.name+'…';
  f.arrayBuffer().then(b=>{try{
-  if(ext==='3mf'){const r=parse3MF(b);setPart(f.name,r.pos,r.sl,r.sl?'Proyecto laminado: usamos tiempo y peso de Bambu Studio con PLA al 25 %. Cambia material o relleno para recalcular.':'3MF sin laminar: estimamos tiempo y peso. Exporta la placa laminada para el dato exacto.')}
+  if(ext==='3mf'){const r=parse3MF(b);setPart(f.name,r.pos,r.sl,r.sl?'Proyecto laminado: partimos del tiempo y el peso de Bambu Studio y los ajustamos si cambias el laminado.':'3MF sin laminar: estimamos tiempo y peso. Exporta la placa laminada para el dato exacto.')}
   else if(ext==='stl'){setPart(f.name,parseSTL(b).pos,null,'Archivo STL: estimamos tiempo y peso a partir del volumen.')}
   else $('#fmsg').textContent='Formato no admitido. Usa STL o 3MF.';
  }catch(e){$('#fmsg').textContent=e.message==='lib'?'No se ha podido cargar el lector de 3MF. Prueba con STL o envíanos el archivo.':'No hemos podido leer el archivo. Envíanoslo con el pedido y lo revisamos.'}})}
@@ -396,7 +565,8 @@ $('#pick').onclick=()=>$('#sf').click();$('#sf').onchange=e=>loadFile(e.target.f
 view.addEventListener('dragover',e=>{e.preventDefault();view.classList.add('over')});
 view.addEventListener('dragleave',e=>{if(!view.contains(e.relatedTarget))view.classList.remove('over')});
 view.addEventListener('drop',e=>{e.preventDefault();view.classList.remove('over');loadFile(e.dataTransfer.files[0])});
-$('#addS').onclick=()=>add(`Pieza 3D: ${Q.part.name}, ${Q.mat} ${COLS[Q.col][0].toLowerCase()}, relleno ${Math.round(Q.inf*100)} %, ${qty()} ud., ${Q.urg?'urgente':'plazo normal'}`,Q.tot);
+const addPart=()=>add(`Pieza 3D: ${Q.part.name}, ${Q.mat} ${COLS[Q.col][0].toLowerCase()}, capa ${String(Q.lh).replace('.',',')} mm, ${Q.walls} paredes, relleno ${Math.round(Q.inf*100)} %, ${Q.sup?'con':'sin'} soportes, tamaño ${Math.round(Q.scale*100)} %, ${qty()} ud., ${Q.urg?'urgente':'plazo normal'}`,Q.tot);
+$('#addS').onclick=addPart;$('#addS2').onclick=addPart;
 
 function sample(){
  if(window.THREE){const P=[[0,0],[80,0],[80,6],[28,6],[62,70],[56,73],[20,8],[8,8],[8,16],[0,16]];
@@ -405,6 +575,37 @@ function sample(){
   const a=g.attributes.position.array,o=new Float32Array(a.length);for(let i=0;i<a.length;i+=3){o[i]=a[i];o[i+1]=a[i+2];o[i+2]=a[i+1]}return o}
  const b=[[0,0,0],[60,0,0],[60,40,0],[0,40,0],[0,0,30],[60,0,30],[60,40,30],[0,40,30]],F=[[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]];
  return new Float32Array(F.flatMap(f=>f.flatMap(i=>b[i])))}
+
+/* ===== Biblioteca (MakerWorld y MakerLab) ===== */
+const MW='https://makerworld.com/es/search/models?keyword=',LAB='https://makerworld.com/es/makerlab';
+const CATS=[
+ ['Macetas','planter','#2f9e6a','<path d="M30 30h60l-8 44H38z" fill="#2f9e6a"/><path d="M60 30c-6-16 4-22 0-28M60 30c12-12 20-8 18-20" stroke="#1d6a4a" stroke-width="5" fill="none" stroke-linecap="round"/>'],
+ ['Organización','organizer','#4b6fd6','<rect x="22" y="22" width="76" height="52" rx="6" fill="#4b6fd6"/><path d="M50 22v52M50 48h48M74 48v26" stroke="#c9d8f6" stroke-width="4"/>'],
+ ['Decoración','home decor','#e8734f','<path d="M60 10c14 0 18 14 18 28s-6 38-18 38-18-24-18-38 4-28 18-28z" fill="#e8734f"/><path d="M44 40h32M43 54h34" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>'],
+ ['Llaveros','keychain','#7a5bd0','<rect x="26" y="34" width="70" height="28" rx="14" fill="#7a5bd0"/><circle cx="40" cy="48" r="5" fill="#f3eefb"/><circle cx="26" cy="26" r="12" fill="none" stroke="#a9a4b8" stroke-width="4"/>'],
+ ['Soportes','stand holder','#2a8a8f','<path d="M30 74h60M40 74l22-56h8L52 74" stroke="#2a8a8f" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
+ ['Juegos de mesa','board game organizer','#f0a35e','<rect x="24" y="20" width="72" height="56" rx="8" fill="#f0a35e"/><circle cx="46" cy="40" r="6" fill="#fff"/><circle cx="74" cy="56" r="6" fill="#fff"/><circle cx="60" cy="48" r="6" fill="#fff"/>'],
+ ['Navidad','christmas ornament','#d64545','<circle cx="60" cy="50" r="26" fill="#d64545"/><rect x="54" y="18" width="12" height="8" rx="2" fill="#c9a24a"/><path d="M36 46q24 10 48 0" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none"/>'],
+ ['Herramientas','tool holder','#55636b','<rect x="24" y="44" width="72" height="12" rx="6" fill="#55636b"/><path d="M36 44V24M52 44V18M68 44V26M84 44V22" stroke="#9aa6ac" stroke-width="6" stroke-linecap="round"/>']];
+$('#cats').innerHTML=CATS.map(c=>`<a class="card cat" href="${MW+encodeURIComponent(c[1])}" target="_blank" rel="noopener"><svg viewBox="0 0 120 84" aria-hidden="true" style="background:color-mix(in srgb,${c[2]} 16%,transparent)">${c[3]}</svg><span><b>${c[0]}</b><small>Ver en MakerWorld <svg class="ico" style="width:14px;height:14px"><use href="#i-ext"/></svg></small></span></a>`).join('');
+const LABS=[['Generador de llaveros','Nombre, logo o QR','#7a5bd0','K'],['Litofanías','De tu foto a lámpara','#e8734f','L'],['Posavasos','Con nombres o iconos','#2a8a8f','P'],['Carteles con nombre','Iniciales y letreros','#4b6fd6','C'],['Figura desde foto','Make My Statue','#f0a35e','F'],['Modelos con IA','De texto o imagen a 3D','#2f9e6a','IA']];
+$('#labs').innerHTML=LABS.map(l=>`<a class="card lab" href="${LAB}" target="_blank" rel="noopener"><i style="background:${l[2]}">${l[3]}</i><span><b>${l[0]}</b><small>${l[1]}</small></span></a>`).join('');
+$('#libf').addEventListener('submit',e=>{e.preventDefault();const q=$('#libq').value.trim();const a=document.createElement('a');a.href=q?MW+encodeURIComponent(q):'https://makerworld.com/es';a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()});
+$('#mwf').addEventListener('submit',e=>{e.preventDefault();const u=$('#mwu').value.trim();
+ if(!/^https:\/\/(www\.)?makerworld\.com\//i.test(u)){$('#mwmsg').textContent='Pega un enlace de MakerWorld que empiece por https://makerworld.com/';return}
+ add('Modelo de MakerWorld: '+u,null);$('#mwu').value='';$('#mwmsg').textContent='Añadido a tu pedido. Te enviaremos el precio al revisar el modelo y su licencia.'});
+
+/* ===== Eventos y empresas ===== */
+const EV={llavero:{n:'Llaveros con nombre o fecha',b:[2.6,2.2,1.9,1.6]},marca:{n:'Marcasitios con nombre',b:[2.4,2,1.75,1.5]},iman:{n:'Imanes con iniciales y fecha',b:[2.9,2.5,2.1,1.8]},logo:{n:'Llaveros con logo de empresa',b:[2.8,2.3,1.95,1.65]}};
+const TIERS=[[20,'20–49'],[50,'50–99'],[100,'100–249'],[250,'250+']];
+let evn=true;seg($('#evn'),[['1','Un nombre por unidad'],['0','Mismo diseño']],'1',v=>{evn=v==='1';evc()});
+const tierI=q=>q>=250?3:q>=100?2:q>=50?1:0;
+function evc(){const p=EV[$('#evp').value],q=+$('#evq').value,i=tierI(q),u=p.b[i]+(evn?.3:0),t=Math.round(u*q*100)/100;
+ $('#evqv').textContent=q;$('#tiers').innerHTML=TIERS.map((x,j)=>`<div class="${j===i?'on':''}"><b>${eur(p.b[j]+(evn?.3:0)).replace(' €','')} €</b>${x[1]} ud.</div>`).join('');
+ $('#evt').textContent=eur0(t);$('#evu').textContent=`${eur(u)} por unidad · IVA incluido`;
+ $('#evd').textContent=`Plazo orientativo: ${q<=100?'1 semana':q<=250?'10 días':'2 semanas'} desde que apruebas la muestra.`;return{p,q,u,t}}
+$('#evp').onchange=evc;$('#evq').oninput=evc;
+$('#addE').onclick=()=>{const r=evc();add(`${r.q} × ${r.p.n} (${evn?'un nombre por unidad':'mismo diseño'}), ${eur(r.u)}/ud.`,r.t)};
 
 /* ===== Regalos con nombre ===== */
 const P=[{id:'llavero',n:'Llavero',p:5,d:'3 por 12 €'},{id:'adorno',n:'Adorno de Navidad',p:7,d:'4 por 24 €'},{id:'cartel',n:'Cartel de puerta',p:20,d:'25 cm de ancho'},{id:'portallaves',n:'Portallaves',p:24,d:'4 ganchos'}];
@@ -469,13 +670,13 @@ $('#cards').innerHTML=H.map((x,i)=>`<div class="card"><svg viewBox="0 0 240 160"
 $('#cards').onclick=e=>{const b=e.target.closest('button[data-h]');if(!b)return;const x=H[+b.dataset.h];add(x.n,x.p)};
 
 /* ===== Pedido ===== */
-function add(t,p){cart.push({t,p});save();renderCart();const c=$('.cartb');c.style.transform='scale(1.08)';setTimeout(()=>c.style.transform='',250)}
+function add(t,p){cart.push({t,p});save();renderCart();const c=$('.cartb');c.style.transform='scale(1.08)';setTimeout(()=>c.style.transform='',250);const b=$('#cartCount2');b.style.transform='scale(1.4)';setTimeout(()=>b.style.transform='',250)}
 const SHIP={min:15,free:35,price:5.9};
 const isShip=()=>$('#od').value==='Envío a domicilio';
-const sub=()=>cart.reduce((s,x)=>s+x.p,0);
+const sub=()=>cart.reduce((s,x)=>s+(x.p||0),0);
 const shipCost=()=>!isShip()?0:sub()>=SHIP.free?0:SHIP.price;
-function renderCart(){$('#cartCount').textContent=cart.length;
- $('#cart').innerHTML=cart.length?cart.map((x,i)=>`<li><span>${esc(x.t)}</span><span><b>${eur0(x.p)}</b><button type="button" class="btn gh sm" data-x="${i}">Quitar</button></span></li>`).join(''):'<li class="note">Aún no has añadido nada. Sube una pieza o personaliza un regalo.</li>';
+function renderCart(){$('#cartCount').textContent=$('#cartCount2').textContent=cart.length;
+ $('#cart').innerHTML=cart.length?cart.map((x,i)=>`<li><span>${esc(x.t)}</span><span><b>${x.p==null?'A presupuestar':eur0(x.p)}</b><button type="button" class="btn gh sm" data-x="${i}">Quitar</button></span></li>`).join(''):'<li class="note">Aún no has añadido nada. Sube una pieza o personaliza un regalo.</li>';
  const S=sub(),sh=isShip();let n;
  $('#shipline').hidden=!sh||S<SHIP.min;$('#shipv').textContent=shipCost()?eur(shipCost()):'Gratis';
  if(!sh)n='Entrega en mano gratis en nuestra zona.';
@@ -491,7 +692,7 @@ if(!PHONE)$('#wa').style.display='none';
 $('#of').addEventListener('submit',e=>{e.preventDefault();
  if(!cart.length){$('#shipnote').textContent='Añade algo al pedido antes de enviarlo.';return}
  if(isShip()&&sub()<SHIP.min){renderCart();$('#shipnote').scrollIntoView({block:'center'});return}
- const l=[`Hola, soy ${$('#on').value.trim()}. Quiero hacer este pedido:`,...cart.map(x=>`- ${x.t}: ${eur0(x.p)}`)];
+ const l=[`Hola, soy ${$('#on').value.trim()}. Quiero hacer este pedido:`,...cart.map(x=>`- ${x.t}: ${x.p==null?'a presupuestar':eur0(x.p)}`)];
  if(isShip())l.push(`Envío: ${shipCost()?eur(shipCost()):'gratis'}`);
  l.push(`Total: ${$('#tot').textContent}`,`Entrega: ${$('#od').value}${$('#oz').value.trim()?' ('+$('#oz').value.trim()+')':''}`);
  if(isShip())l.push(`Dirección: ${$('#oa').value.trim()}, ${$('#ocp').value.trim()} ${$('#oz').value.trim()}`,`Teléfono: ${$('#ot').value.trim()}`);
@@ -502,8 +703,18 @@ $('#of').addEventListener('submit',e=>{e.preventDefault();
  $('#em').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Pedido Hilvana')+'&body='+encodeURIComponent(m)});
 $('#cp').onclick=()=>{navigator.clipboard.writeText($('#msg').textContent).then(()=>$('#cp').textContent='Copiado',()=>$('#cp').textContent='Selecciona y copia el texto')};
 
+
+
+/* ===== Menú activo según la sección ===== */
+const links=[...document.querySelectorAll('[data-s]')];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.id==='litofania'||en.target.id==='hogar'?'regalos':en.target.id;links.forEach(a=>a.classList.toggle('on',a.dataset.s===id))}})},{rootMargin:'-45% 0px -50% 0px'});
+['crea','biblioteca','regalos','litofania','hogar','eventos','pedido'].forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
+
+const mb=$('.mbar');document.body.appendChild(mb);let inCrea=false,totVis=false;const upd=()=>mb.classList.toggle('show',inCrea&&!totVis);
+new IntersectionObserver(e=>{inCrea=e[0].isIntersecting;upd()},{rootMargin:'-20% 0px -20% 0px'}).observe($('#crea'));
+new IntersectionObserver(e=>{totVis=e[0].isIntersecting;upd()}).observe($('#addS'));
 initViewer();setPart('Soporte de móvil (ejemplo)',sample(),null,'Modelo de ejemplo. Arrastra el tuyo sobre el visor o pulsa «Cargar STL o 3MF».');
-draw();lith();renderCart();document.fonts&&document.fonts.ready.then(draw);
+evc();draw();lith();renderCart();document.fonts&&document.fonts.ready.then(draw);
 }
 </script>
 </body>
