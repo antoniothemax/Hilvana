@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1d7279">
 <title>Hilvana taller 3D</title>
-<meta name="claude:search" content="Web de Hilvana, un taller de impresión 3D: laminador online para subir STL o 3MF, verlo en 3D con vista por capas y obtener el precio con desglose; biblioteca enlazada a MakerWorld y MakerLab para elegir modelos y pedirlos impresos; regalos con nombre, litofanías con tu foto, detalles para bodas, comuniones y empresas con calculadora por cantidad, y un carrito que prepara el pedido por email. Diseño sereno en tonos agua y salvia, con menú de iconos y barra inferior en el móvil.">
+<meta name="claude:search" content="Web de Hilvana, un taller de impresión 3D: laminador online para subir STL o 3MF, verlo en 3D con vista por capas y obtener el precio con desglose; biblioteca enlazada a MakerWorld y MakerLab para elegir modelos y pedirlos impresos; regalos con nombre, litofanías con tu foto, detalles para bodas, comuniones y empresas con calculadora por cantidad, y un carrito que prepara el pedido por email, y una sección de envíos y devoluciones con tarifas por importe. Diseño sereno en tonos agua y salvia, con menú de iconos y barra inferior en el móvil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Pacifico&family=Fredoka:wght@600&display=swap" rel="stylesheet">
@@ -394,6 +394,29 @@ textarea{min-height:96px}
 .faq details{border-bottom:1px solid var(--ln);padding:16px 0}.faq summary{font-weight:700;cursor:pointer;font-size:17px}
 .faq details p{margin:10px 0 0;color:var(--mu)}
 </style>
+<style>
+.ship{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 26px}
+.ship .card{padding:18px}.ship b.n{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
+@media(max-width:860px){.ship{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pol .card{padding:18px}.pol p{margin:6px 0 0}
+@media(max-width:760px){.pol{grid-template-columns:1fr}}
+</style>
+<section class="band" id="envios" style="padding-top:0"><div class="wrap">
+<h2>Envíos y devoluciones</h2>
+<p class="lead">Lo tienes en una semana desde que apruebas la vista previa. Todos los pedidos salen con seguimiento.</p>
+<div class="ship">
+<div class="card"><span class="note">En nuestra zona</span><b class="n">Gratis</b><span class="note">Entrega en mano</span></div>
+<div class="card"><span class="note">Pedidos de menos de 15 €</span><b class="n">Desde 2,39 €</b><span class="note">Por Wallapop Envíos</span></div>
+<div class="card"><span class="note">De 15 € a 35 €</span><b class="n">5,90 €</b><span class="note">Mensajería a la península</span></div>
+<div class="card"><span class="note">Más de 35 €</span><b class="n">Gratis</b><span class="note">Mensajería a la península</span></div>
+</div>
+<div class="pol">
+<div class="card"><b>Plazos</b><p class="note">Imprimimos en 3–5 días y el transportista entrega en 2–3 días laborables. Urgente: 2–3 días en total (+30 %). Baleares, Canarias y extranjero, consúltanos.</p></div>
+<div class="card"><b>Embalaje</b><p class="note">Caja de cartón con relleno y burbujas en las piezas finas. Cada pedido lleva una tarjeta con el material, los cuidados y nuestros datos de contacto.</p></div>
+<div class="card"><b>Devoluciones</b><p class="note">Productos de catálogo: 14 días desde la entrega; el envío de vuelta lo paga el cliente. Productos personalizados: no admiten desistimiento, pero si llegan con un defecto o rotos los reponemos sin coste (envíanos una foto).</p></div>
+</div>
+</div></section>
+
 <section class="band faq" style="padding-top:0"><div class="wrap" style="max-width:860px">
 <h2>Preguntas frecuentes</h2>
 <details><summary>¿Cómo se calcula el precio?</summary><p>Material a 24 €/kg, tiempo de impresora a 2 €/h, preparación del archivo y un margen por impresiones fallidas; sobre ese coste se suma un 20 % de servicio del taller y el IVA. Lo ves todo desglosado en el laminador.</p></details>
@@ -413,7 +436,7 @@ footer a{margin-right:16px}footer .note{color:inherit;opacity:.7}
 </style>
 <footer class="band" style="padding-block:44px"><div class="wrap">
 <div><b style="font-size:20px">Hilvana · taller de impresión 3D</b><br>Regalos personalizados, piezas a medida y detalles para eventos.<br>Email: uzumyha@gmail.com</div>
-<div><a href="#aviso">Aviso legal</a><a href="#aviso">Privacidad</a><a href="#aviso">Envíos y devoluciones</a>
+<div><a href="#aviso">Aviso legal</a><a href="#aviso">Privacidad</a><a href="#envios">Envíos y devoluciones</a>
 <p id="aviso" class="note" style="margin-top:10px">Titular, NIF y domicilio del vendedor: completar antes de publicar. MakerWorld y MakerLab son servicios de Bambu Lab; Hilvana no está afiliada a Bambu Lab.</p></div>
 </div></footer>
 
